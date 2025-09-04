@@ -5,7 +5,7 @@ using namespace std;
 
 Game::Game(string playerName){ //Game constructor, taking in the player's company's name as a string
     turn=1;
-    provinces = std::move(MapGenerator::generate(60, 20)); //generate the 2D vector of provinces
+    provinces = std::move(MapGenerator::generate(80, 40)); //generate the 2D vector of provinces
     companies.push_back(std::make_unique<Company>(playerName)); //add the player's company to companies
     playerCompany = companies[0].get(); //set the player company as a special var for readability
 }

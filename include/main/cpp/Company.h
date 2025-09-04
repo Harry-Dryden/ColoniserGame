@@ -17,6 +17,8 @@ class Company {
     int workforce;
     int income;
     std::vector<Province*> ownedProvinces;
+    std::vector<Province*> neighbourProvinces;
+
 
     public:
     Company(std::string nm);

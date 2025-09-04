@@ -32,7 +32,7 @@ struct TerrainKeyHash{
 
 //IMPORTANT NOTE - MAPGENERATOR DEFINES THE DEFAULT AS SEA. IF RANDOM SEA TILES ARE APPEARING, AN UNPLANNED COMBINATION OF TERRAINS (without a terrain key in the hasmap) IS OCCURING, and the hashmap should be updated.
 std::unordered_map<TerrainKey, std::vector<std::pair<Terrain, int>>, TerrainKeyHash> const terrainRulesMap = { 
-    {TerrainKey{Terrain::Sea, Terrain::Sea}, {{Terrain::Sea, 88}, {Terrain::Island, 10}, {Terrain::Coast, 2} } },
+    {TerrainKey{Terrain::Sea, Terrain::Sea}, {{Terrain::Sea, 80}, {Terrain::Island, 15}, {Terrain::Coast, 5} } },
     {TerrainKey{Terrain::Sea, Terrain::Coast}, {{Terrain::Coast, 85}, {Terrain::Sea, 15} } },
     {TerrainKey{Terrain::Sea, Terrain::Island}, {{Terrain::Sea, 85}, {Terrain::Island, 15} } },
     {TerrainKey{Terrain::Sea, Terrain::Grassland}, {{Terrain::Coast, 100} } },
