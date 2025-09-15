@@ -64,6 +64,9 @@
         "xlocmon": "cpp",
         "xlocnum": "cpp",
         "xloctime": "cpp",
-        "map": "cpp"
+        "map": "cpp",
+        "hash_map": "cpp",
+        "list": "cpp",
+        "unordered_set": "cpp"
     }
 }

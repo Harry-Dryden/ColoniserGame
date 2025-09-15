@@ -31,7 +31,7 @@ class Province {
     Province(std::string nm, int stren, int val, Terrain terr); //province 
     Province(std::string nm, int stren, int val, Terrain terr, int fixedGoodID); //province 
 
-    void coloniseProvince(Company* coloniser); //essentially a second constructor for when a province is colonised
+    void coloniseProvince(Company* coloniser, bool firstProv); //essentially a second constructor for when a province is colonised
 
     void displayInfo();
 

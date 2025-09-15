@@ -1,4 +1,5 @@
 #include "Province.h"
+#include "Config.h"
 #include "Company.h"
 #include <iostream>
 #include "Goods.h"
@@ -13,8 +14,9 @@ Province::Province(string nm, int stren, int val, Terrain terr, int fixedGoodID)
     : name(nm), colonised(false), strength(stren), economicVal(val), terrain(terr),
     owner(nullptr), tradeGood(&Goods::goods.at(fixedGoodID)), population(0), income(0){}
 
-void Province::coloniseProvince(Company* coloniser){
+void Province::coloniseProvince(Company* coloniser, bool firstProv){
     population = 10;
+    if(firstProv){population+=Config::STARTING_POPULATION;} //if this is the first province, add the starting population of a company
         if(tradeGood == &Goods::goods.at(0)){
             auto potentialGoods = TerrainGoods::getPotentialGoods(terrain);
             if (!potentialGoods.empty()) {
@@ -30,6 +32,7 @@ void Province::coloniseProvince(Company* coloniser){
         owner = coloniser;
         colonised = true;
         colonisable = false;
+        this->updateIncome();
 }
 
 void Province::displayInfo(){ //displays basic information about the province, which changes when it is colonised

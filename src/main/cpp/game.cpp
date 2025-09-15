@@ -66,11 +66,21 @@ void Game::displayMenu(){ //displays the game menu
 
 void Game::showColonisableProvinces(){ //shows the provinces which are currently colonisable for the player
     cout << "Colonisable provinces:\n";
-    for (int provY = 0; provY < provinces.size(); ++provY){
-        for (int provX = 0; provX < provinces[provY].size(); ++provX){
-            if(provinces[provY][provX]->isColonisable()){
-                cout << provY << " / " << provX << ". ";
-                provinces[provY][provX]->displayInfo();
+    if(playerCompany->getShips()>0){
+        for (int provY = 0; provY < provinces.size(); ++provY){
+            for (int provX = 0; provX < provinces[provY].size(); ++provX){
+                if(provinces[provY][provX]->isColonisable()){
+                    cout << provY << " / " << provX << ". ";
+                    provinces[provY][provX]->displayInfo();
+                }
+            }
+        }
+    } else {
+        std::vector<Province*> neighbourProvs = playerCompany->getNeighbourProvinces();
+        for (int prov = 0; prov < neighbourProvs.size(); ++prov){
+            if(neighbourProvs[prov]->isColonisable()){
+                cout << prov << ". ";
+                neighbourProvs[prov]->displayInfo();
             }
         }
     }
@@ -125,40 +135,7 @@ void Game::handleColonisation(){ //handles colonisation input
         cout << "Invalid province selection.\n";
         return;
     }
-    if(provinces[y][x]->isColonisable()){  //if this province has the bool colonisable set to true
-        if(playerCompany->attemptColonise(*provinces[y][x])){
-            std::vector<std::pair<int,int>> directions = { //vector of pairs for each cardinal direction
-                {0, -1}, // north
-                {0,  1}, // south
-                {-1, 0}, // west
-                {1,  0}  // east
-            };
-            for(int d = 0; d<directions.size(); d++){ //for the directions
-                std::pair<int,int> currDirection = directions.at(d); //the current direction being looked at
-                int ny = currDirection.second + y;
-                int nx = currDirection.first + x;
-                if(ny>=0 && ny<provinces.size() && nx>=0 && nx<provinces[ny].size()){
-                    auto& neighbour = provinces[ny][nx];
-                    if(!neighbour->isColonised()){
-                        if(neighbour->getTerrain()!=Terrain::Sea){
-                            neighbour->setColonisable(true);
-                            cout<< neighbour->getName() << " is colonisable!\n";
-                        } else {
-                            cout<< "Even our best sailors cannot colonise the sea. \n";
-                        }
-                    } else {
-                        cout<< "It appears this province has already been colonised! Perhaps we should ready our armies... \n";
-                    }
-                } else {
-                    cout<< "The edge of the map has been reached! Perhaps it is a flat earth... \n";
-                }
-            }
-        } else {
-            cout<< "We are lacking in funds or people to colonise this province. \n";
-        }
-    }  else {
-        cout<< "Despite our best efforts, this province isn't colonisable. \n";
-    }
+    playerCompany->attemptColonise(y, x, provinces);
 }
 
 void Game::turnUpdate(){ //ends the game turn, updates all the companies
