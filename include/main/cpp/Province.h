@@ -16,8 +16,10 @@ class Good;
 class Province {
     private:
     std::string name;
+    int yPos;
+    int xPos;
     bool colonised; //is the province already taken?
-    bool colonisable; //is the province currently colonisable?
+    bool coastal; //is the province coastally colonisable?
     Terrain terrain; //terrain from the enum
     Company* owner; //the Company which controls the province
     std::vector<Good*> potentialGoods;
@@ -28,8 +30,8 @@ class Province {
     int income; //realised economic income, based on potential economic value, trade good and population
 
     public:
-    Province(std::string nm, int stren, int val, Terrain terr); //province 
-    Province(std::string nm, int stren, int val, Terrain terr, int fixedGoodID); //province 
+    Province(std::string nm, int y, int x, int stren, int val, Terrain terr); //province 
+    Province(std::string nm, int y, int x, int stren, int val, Terrain terr, int fixedGoodID); //province 
 
     void coloniseProvince(Company* coloniser, bool firstProv); //essentially a second constructor for when a province is colonised
 
@@ -37,11 +39,15 @@ class Province {
 
     std::string getName();
 
+    int getYPos();
+
+    int getXPos();
+
     Company* getOwner();
 
     bool isColonised();
 
-    bool isColonisable();
+    bool isCoastal();
 
     void setColonisable(bool canBeColonised);
 

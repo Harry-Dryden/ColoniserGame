@@ -2,6 +2,8 @@
 #ifndef GAME_H
 #define GAME_H
 
+#include <vector>
+
 namespace Config {
     //COMPANY
     constexpr int BASE_INVESTMENT = 10;
@@ -9,16 +11,15 @@ namespace Config {
     constexpr int STARTING_WORKFORCE = 100;
     constexpr int STARTING_POPULATION = 40;
     constexpr int STARTING_MONEY = 100;
+    constexpr double WORKFORCE_GROWTH_FACTOR = 0.2;
+
+    //Province
+    constexpr double POPULATION_GROWTH_FACTOR = 0.2;
+
 
     //MAP GENERATION
     constexpr int SEA_BIAS_STRENGTH = 25;
-
-    const std::vector<std::pair<int,int>> directions = { //vector of pairs for each cardinal direction
-        {0, -1}, // north
-        {0,  1}, // south
-        {-1, 0}, // west
-        {1,  0}  // east
-    };
+    extern const std::vector<std::pair<int,int>> DIRECTIONS;
 }
 
 #endif

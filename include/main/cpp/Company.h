@@ -8,11 +8,13 @@
 #include <vector>
 #include <string>
 #include <memory>
+#include <algorithm>
 #include "Province.h"
 
 class Company {
     private:
     std::string name;
+    char nameChar;
     int money;
     int population;
     int workforce;
@@ -23,16 +25,20 @@ class Company {
 
     bool canAffordColonisation(Province &p);
 
+    bool provinceEligibilityCheck(Province &p);
+
     void applyColonisation(Province &p);
 
-    void expandColonisableFrontier(int y, int x, std::vector<std::vector<std::unique_ptr<Province>>>& provinces);
+    void expandColonisableFrontier(Province &p, std::vector<std::vector<std::unique_ptr<Province>>>& provinces);
 
     public:
-    Company(std::string nm);
+    Company(std::string nm, char nmc);
 
     void displayStatus();
 
     std::string getName();
+
+    char getNameChar();
 
     int getShips();
 
@@ -40,7 +46,7 @@ class Company {
 
     std::vector<Province*> getNeighbourProvinces();
 
-    void attemptColonise(int y, int x, std::vector<std::vector<std::unique_ptr<Province>>>& provinces);
+    void attemptColonise(Province &p, std::vector<std::vector<std::unique_ptr<Province>>>& provinces);
 
     void updateIncome(int newIncome);
 

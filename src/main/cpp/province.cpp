@@ -6,12 +6,12 @@
 
 using namespace std;
 
-Province::Province(string nm, int stren, int val, Terrain terr)
-    : name(nm), colonised(false), colonisable(terr==Terrain::Coast), strength(stren), economicVal(val), terrain(terr),
+Province::Province(string nm, int y, int x, int stren, int val, Terrain terr)
+    : name(nm), yPos(y), xPos(x), colonised(false), coastal(terr==Terrain::Coast), strength(stren), economicVal(val), terrain(terr),
     owner(nullptr), tradeGood(&Goods::goods.at(0)), population(0), income(0){}
 
-Province::Province(string nm, int stren, int val, Terrain terr, int fixedGoodID)
-    : name(nm), colonised(false), strength(stren), economicVal(val), terrain(terr),
+Province::Province(string nm, int y, int x, int stren, int val, Terrain terr, int fixedGoodID)
+    : name(nm), yPos(y), xPos(x), colonised(false), strength(stren), economicVal(val), terrain(terr),
     owner(nullptr), tradeGood(&Goods::goods.at(fixedGoodID)), population(0), income(0){}
 
 void Province::coloniseProvince(Company* coloniser, bool firstProv){
@@ -31,7 +31,7 @@ void Province::coloniseProvince(Company* coloniser, bool firstProv){
         }
         owner = coloniser;
         colonised = true;
-        colonisable = false;
+        coastal = false; //this province is no longer colonisable via coast
         this->updateIncome();
 }
 
@@ -56,6 +56,14 @@ std::string Province::getName(){ //getter for province name (returns std::string
     return name;
 }
 
+int Province::getYPos(){
+    return yPos;
+}
+
+int Province::getXPos(){
+    return xPos;
+}
+
 Company* Province::getOwner(){ //getter for province owner (returns Company*)
     return owner;
 }
@@ -64,12 +72,8 @@ bool Province::isColonised(){ //getter for wether province is colonised (returns
     return colonised;
 }
 
-bool Province::isColonisable(){ //getter for wether province is colonisable (returns bool - true if it is colonisable)
-    return colonisable;
-}
-
-void Province::setColonisable(bool canBeColonised){
-    colonisable = canBeColonised;
+bool Province::isCoastal(){ //getter for wether province is colonisable (returns bool - true if it is colonisable)
+    return coastal;
 }
 
 int Province::getStrength(){ //getter for province's strength (returns int)

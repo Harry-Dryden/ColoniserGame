@@ -4,10 +4,17 @@
 using namespace std;
 
 Game::Game(string playerName){ //Game constructor, taking in the player's company's name as a string
+    char playerNameChar = playerName[0];
     turn=1;
     provinces = std::move(MapGenerator::generate(80, 40)); //generate the 2D vector of provinces
-    companies.push_back(std::make_unique<Company>(playerName)); //add the player's company to companies
+    companies.push_back(std::make_unique<Company>(playerName, playerNameChar)); //add the player's company to companies
     playerCompany = companies[0].get(); //set the player company as a special var for readability
+    companies.push_back(std::make_unique<Company>("Castillian Charter Co.", 'C')); //add AI Companies
+    aiControllers.push_back(std::make_unique<AIController>(companies.back().get())); //make the new company an AI controller, add it to the list of AI controllers
+    companies.push_back(std::make_unique<Company>("Nouvelle France Trading Co.", 'F'));
+    aiControllers.push_back(std::make_unique<AIController>(companies.back().get()));
+    companies.push_back(std::make_unique<Company>("Portuguese Expedition Co.", 'P'));
+    aiControllers.push_back(std::make_unique<AIController>(companies.back().get()));
 }
 
 void Game::run(){ //main game loop
@@ -21,7 +28,9 @@ void Game::run(){ //main game loop
         switch(choice){
             case 1:
             //FOR LOOP FOR OTHER COMPANIES
-                playerCompany->displayStatus();
+                for (auto& company : companies){
+                    company->displayStatus();
+                }
                 break;
             case 2:
                 showOurProvinces();
@@ -69,7 +78,7 @@ void Game::showColonisableProvinces(){ //shows the provinces which are currently
     if(playerCompany->getShips()>0){
         for (int provY = 0; provY < provinces.size(); ++provY){
             for (int provX = 0; provX < provinces[provY].size(); ++provX){
-                if(provinces[provY][provX]->isColonisable()){
+                if(provinces[provY][provX]->isCoastal()){
                     cout << provY << " / " << provX << ". ";
                     provinces[provY][provX]->displayInfo();
                 }
@@ -78,7 +87,7 @@ void Game::showColonisableProvinces(){ //shows the provinces which are currently
     } else {
         std::vector<Province*> neighbourProvs = playerCompany->getNeighbourProvinces();
         for (int prov = 0; prov < neighbourProvs.size(); ++prov){
-            if(neighbourProvs[prov]->isColonisable()){
+            if(!neighbourProvs[prov]->isColonised()){
                 cout << prov << ". ";
                 neighbourProvs[prov]->displayInfo();
             }
@@ -109,7 +118,7 @@ void Game::showMap(){ //shows the game map using symbols for each terrain, and u
         for(int x=0; x<provinces[y].size(); ++x){
             Company* owner = provinces[y][x]->getOwner();
             if(owner!=nullptr){
-                std::cout << owner->getName() <<" ";
+                std::cout << owner->getNameChar() <<" ";
             } else {
                 Terrain provinceTerrain = provinces[y][x]->getTerrain();
                 char symbol = terrainToSymbol(provinceTerrain);
@@ -135,13 +144,15 @@ void Game::handleColonisation(){ //handles colonisation input
         cout << "Invalid province selection.\n";
         return;
     }
-    playerCompany->attemptColonise(y, x, provinces);
+    Province& p = *provinces[y][x];
+    playerCompany->attemptColonise(p, provinces);
 }
 
 void Game::turnUpdate(){ //ends the game turn, updates all the companies
     cout<< "Ending turn...\n";
-    turn++;
-    for (auto& company : companies){
-        company->endTurnUpdate();
+    playerCompany->endTurnUpdate();
+    for (auto& company : aiControllers){
+        company->takeTurn(provinces);
     }
+    turn++;
 }

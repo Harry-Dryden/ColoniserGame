@@ -5,8 +5,9 @@
 
 using namespace std;
 
-Company::Company(string nm) //constructor for the company, gives starting money, workforce and population, takes in a string for the company's name
-    : name(nm), money(Config::STARTING_MONEY), workforce(Config::STARTING_WORKFORCE), income(0), population(Config::STARTING_POPULATION), ships(1) {}
+Company::Company(string nm, char nmc) //constructor for the company, gives starting money, workforce and population, takes in a string for the company's name
+    : name(nm), nameChar(nmc),
+    money(Config::STARTING_MONEY), workforce(Config::STARTING_WORKFORCE), income(0), population(Config::STARTING_POPULATION), ships(1) {}
 
 void Company::displayStatus() { //displays the current status of the company
     cout<<"Company: " << name
@@ -18,6 +19,10 @@ void Company::displayStatus() { //displays the current status of the company
 
 std::string Company::getName(){ //getter for the company name (returns a string)
     return name;
+}
+
+char Company::getNameChar(){ //getter for the company name char (returns a char)
+    return nameChar;
 }
 
 int Company::getShips(){
@@ -32,14 +37,13 @@ std::vector<Province*> Company::getNeighbourProvinces(){
     return neighbourProvinces;
 }
 
-void Company::attemptColonise(int y, int x, std::vector<std::vector<std::unique_ptr<Province>>>& provinces){ //attempts to colonise a specific province using company money and workforce
-    Province& p = *provinces[y][x];
+void Company::attemptColonise(Province &p, std::vector<std::vector<std::unique_ptr<Province>>>& provinces){ //attempts to colonise a specific province using company money and workforce
     cout << "Attempting to colonise " << p.getName() << "...\n";
     if(this->canAffordColonisation(p)==false){
         return;
     }
     this->applyColonisation(p);
-    this->expandColonisableFrontier(y, x, provinces);
+    this->expandColonisableFrontier(p, provinces);
 }
 
 bool Company::canAffordColonisation(Province &p){
@@ -47,8 +51,7 @@ bool Company::canAffordColonisation(Province &p){
         cout << "Province is already owned by " << (p.getOwner()->getName()) <<"!\n";
         return false;
     }
-    if (p.isColonisable()) {
-        cout << "Despite our best efforts, this province isn't colonisable.\n";
+    if (!this->provinceEligibilityCheck(p)) {
         return false;
     }
     int investment = Config::BASE_INVESTMENT + p.getStrength();
@@ -58,6 +61,7 @@ bool Company::canAffordColonisation(Province &p){
         cout << "We simply do not have the money or workforce to colonise this province.\n";
         return false;
     }
+
     cout << "Successful colonisation!\n";
     money -= investment; //taking the invested money from our money
     workforce -=manpowerCost; //taking the manpower costfrom our workforce
@@ -66,35 +70,47 @@ bool Company::canAffordColonisation(Province &p){
     return true;
 }
 
+bool Company::provinceEligibilityCheck(Province &p){
+    if (ships>0){
+        if (p.isCoastal()){
+            return true;
+        } else {         
+            cout << "Despite our best efforts, this province isn't colonisable by sea.\n";
+        }
+    }
+    auto searchProv = std::find(neighbourProvinces.begin(), neighbourProvinces.end(), &p);
+    if (searchProv != neighbourProvinces.end()) {
+        return true; // p is in neighbourProvinces
+    } else {
+        cout << "This province is not adjacent to our territory.\n";
+        return false;    
+    }
+}
+
 void Company::applyColonisation(Province &p){
     bool firstProv = ownedProvinces.empty();
     if (firstProv) { //if this is our first province
         cout << population << " people on our boats have arrived at our new colony.\n";
         population=0;
-        ships=-1;
+        ships-=1;
     }
     p.coloniseProvince(this, firstProv); //set the province to be colonised by this company
     ownedProvinces.push_back(&p); //add province to our owned provinces
 }
 
-void Company::expandColonisableFrontier(int y, int x, std::vector<std::vector<std::unique_ptr<Province>>>& provinces){
-    std::vector<std::pair<int,int>> directions = { //vector of pairs for each cardinal direction
-        {0, -1}, // north
-        {0,  1}, // south
-        {-1, 0}, // west
-        {1,  0}  // east
-    };
-    for(int d = 0; d<directions.size(); d++){ //for the directions
-        std::pair<int,int> currDirection = directions.at(d); //the current direction being looked at
-        int ny = currDirection.second + y;
-        int nx = currDirection.first + x;
+void Company::expandColonisableFrontier(Province &p, std::vector<std::vector<std::unique_ptr<Province>>>& provinces){
+    for(int d = 0; d<Config::DIRECTIONS.size(); d++){ //for the directions
+        std::pair<int,int> currDirection = Config::DIRECTIONS.at(d); //the current direction being looked at
+        int ny = currDirection.second + p.getYPos();
+        int nx = currDirection.first + p.getXPos();
         if(ny>=0 && ny<provinces.size() && nx>=0 && nx<provinces[ny].size()){
             Province &neighbour = *provinces[ny][nx];
             if(!neighbour.isColonised()){
                 if(neighbour.getTerrain()!=Terrain::Sea){
-                    neighbour.setColonisable(true);
                     cout<< neighbour.getName() << " is colonisable!\n";
-                    neighbourProvinces.push_back(&neighbour);
+                    if (std::find(neighbourProvinces.begin(), neighbourProvinces.end(), &neighbour) == neighbourProvinces.end()){
+                        neighbourProvinces.push_back(&neighbour);
+                    }
                 } else {
                     cout<< "Even our best sailors cannot colonise the sea. \n";
                 }
@@ -120,6 +136,6 @@ void Company::endTurnUpdate(){ //ends the turn for the company, going through it
         income += province->getIncome();
         population += province->getPopulation();
     }
-    workforce += (population*0.2);
+    workforce += static_cast<int>(population * Config::WORKFORCE_GROWTH_FACTOR);
     money += income;
 }

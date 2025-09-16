@@ -7,9 +7,21 @@
 },
 {
   "directory": "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build",
+  "command": "C:\\msys64\\mingw64\\bin\\g++.exe  @CMakeFiles/CGame.dir/includes_CXX.rsp -g -std=gnu++14 -o CMakeFiles\\CGame.dir\\src\\main\\cpp\\Config.cpp.obj -c C:\\Users\\Bland\\OneDrive\\Documents\\colonise\\CGame\\src\\main\\cpp\\Config.cpp",
+  "file": "C:/Users/Bland/OneDrive/Documents/colonise/CGame/src/main/cpp/Config.cpp",
+  "output": "CMakeFiles/CGame.dir/src/main/cpp/Config.cpp.obj"
+},
+{
+  "directory": "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build",
   "command": "C:\\msys64\\mingw64\\bin\\g++.exe  @CMakeFiles/CGame.dir/includes_CXX.rsp -g -std=gnu++14 -o CMakeFiles\\CGame.dir\\src\\main\\cpp\\Company.cpp.obj -c C:\\Users\\Bland\\OneDrive\\Documents\\colonise\\CGame\\src\\main\\cpp\\Company.cpp",
   "file": "C:/Users/Bland/OneDrive/Documents/colonise/CGame/src/main/cpp/Company.cpp",
   "output": "CMakeFiles/CGame.dir/src/main/cpp/Company.cpp.obj"
+},
+{
+  "directory": "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build",
+  "command": "C:\\msys64\\mingw64\\bin\\g++.exe  @CMakeFiles/CGame.dir/includes_CXX.rsp -g -std=gnu++14 -o CMakeFiles\\CGame.dir\\src\\main\\cpp\\AIController.cpp.obj -c C:\\Users\\Bland\\OneDrive\\Documents\\colonise\\CGame\\src\\main\\cpp\\AIController.cpp",
+  "file": "C:/Users/Bland/OneDrive/Documents/colonise/CGame/src/main/cpp/AIController.cpp",
+  "output": "CMakeFiles/CGame.dir/src/main/cpp/AIController.cpp.obj"
 },
 {
   "directory": "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build",

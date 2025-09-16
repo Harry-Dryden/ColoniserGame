@@ -128,6 +128,30 @@ CGame/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\CGame.dir\build.make CMakeFiles/CGame.dir/build
 .PHONY : CGame/fast
 
+src/main/cpp/AIController.obj: src/main/cpp/AIController.cpp.obj
+.PHONY : src/main/cpp/AIController.obj
+
+# target to build an object file
+src/main/cpp/AIController.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\CGame.dir\build.make CMakeFiles/CGame.dir/src/main/cpp/AIController.cpp.obj
+.PHONY : src/main/cpp/AIController.cpp.obj
+
+src/main/cpp/AIController.i: src/main/cpp/AIController.cpp.i
+.PHONY : src/main/cpp/AIController.i
+
+# target to preprocess a source file
+src/main/cpp/AIController.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\CGame.dir\build.make CMakeFiles/CGame.dir/src/main/cpp/AIController.cpp.i
+.PHONY : src/main/cpp/AIController.cpp.i
+
+src/main/cpp/AIController.s: src/main/cpp/AIController.cpp.s
+.PHONY : src/main/cpp/AIController.s
+
+# target to generate assembly for a file
+src/main/cpp/AIController.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\CGame.dir\build.make CMakeFiles/CGame.dir/src/main/cpp/AIController.cpp.s
+.PHONY : src/main/cpp/AIController.cpp.s
+
 src/main/cpp/Company.obj: src/main/cpp/Company.cpp.obj
 .PHONY : src/main/cpp/Company.obj
 
@@ -151,6 +175,30 @@ src/main/cpp/Company.s: src/main/cpp/Company.cpp.s
 src/main/cpp/Company.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\CGame.dir\build.make CMakeFiles/CGame.dir/src/main/cpp/Company.cpp.s
 .PHONY : src/main/cpp/Company.cpp.s
+
+src/main/cpp/Config.obj: src/main/cpp/Config.cpp.obj
+.PHONY : src/main/cpp/Config.obj
+
+# target to build an object file
+src/main/cpp/Config.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\CGame.dir\build.make CMakeFiles/CGame.dir/src/main/cpp/Config.cpp.obj
+.PHONY : src/main/cpp/Config.cpp.obj
+
+src/main/cpp/Config.i: src/main/cpp/Config.cpp.i
+.PHONY : src/main/cpp/Config.i
+
+# target to preprocess a source file
+src/main/cpp/Config.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\CGame.dir\build.make CMakeFiles/CGame.dir/src/main/cpp/Config.cpp.i
+.PHONY : src/main/cpp/Config.cpp.i
+
+src/main/cpp/Config.s: src/main/cpp/Config.cpp.s
+.PHONY : src/main/cpp/Config.s
+
+# target to generate assembly for a file
+src/main/cpp/Config.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\CGame.dir\build.make CMakeFiles/CGame.dir/src/main/cpp/Config.cpp.s
+.PHONY : src/main/cpp/Config.cpp.s
 
 src/main/cpp/Game.obj: src/main/cpp/Game.cpp.obj
 .PHONY : src/main/cpp/Game.obj
@@ -377,9 +425,15 @@ help:
 	@echo ... edit_cache
 	@echo ... rebuild_cache
 	@echo ... CGame
+	@echo ... src/main/cpp/AIController.obj
+	@echo ... src/main/cpp/AIController.i
+	@echo ... src/main/cpp/AIController.s
 	@echo ... src/main/cpp/Company.obj
 	@echo ... src/main/cpp/Company.i
 	@echo ... src/main/cpp/Company.s
+	@echo ... src/main/cpp/Config.obj
+	@echo ... src/main/cpp/Config.i
+	@echo ... src/main/cpp/Config.s
 	@echo ... src/main/cpp/Game.obj
 	@echo ... src/main/cpp/Game.i
 	@echo ... src/main/cpp/Game.s

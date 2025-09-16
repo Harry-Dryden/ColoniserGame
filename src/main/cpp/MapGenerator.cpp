@@ -62,7 +62,7 @@ std::vector<std::vector<std::unique_ptr<Province>>> MapGenerator::generate(int w
             **/
             int strength = 80; //default strength - need to change depending on terrain
             int value = 1; //default value - same as above
-            grid[y][x] = std::make_unique<Province>(provName, strength, value, newTerrain);
+            grid[y][x] = std::make_unique<Province>(provName, y, x, strength, value, newTerrain);
         }
     }
     return grid;

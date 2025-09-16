@@ -8,7 +8,9 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "C:/Users/Bland/OneDrive/Documents/colonise/CGame/src/main/cpp/AIController.cpp" "CMakeFiles/CGame.dir/src/main/cpp/AIController.cpp.obj" "gcc" "CMakeFiles/CGame.dir/src/main/cpp/AIController.cpp.obj.d"
   "C:/Users/Bland/OneDrive/Documents/colonise/CGame/src/main/cpp/Company.cpp" "CMakeFiles/CGame.dir/src/main/cpp/Company.cpp.obj" "gcc" "CMakeFiles/CGame.dir/src/main/cpp/Company.cpp.obj.d"
+  "C:/Users/Bland/OneDrive/Documents/colonise/CGame/src/main/cpp/Config.cpp" "CMakeFiles/CGame.dir/src/main/cpp/Config.cpp.obj" "gcc" "CMakeFiles/CGame.dir/src/main/cpp/Config.cpp.obj.d"
   "C:/Users/Bland/OneDrive/Documents/colonise/CGame/src/main/cpp/Game.cpp" "CMakeFiles/CGame.dir/src/main/cpp/Game.cpp.obj" "gcc" "CMakeFiles/CGame.dir/src/main/cpp/Game.cpp.obj.d"
   "C:/Users/Bland/OneDrive/Documents/colonise/CGame/src/main/cpp/Good.cpp" "CMakeFiles/CGame.dir/src/main/cpp/Good.cpp.obj" "gcc" "CMakeFiles/CGame.dir/src/main/cpp/Good.cpp.obj.d"
   "C:/Users/Bland/OneDrive/Documents/colonise/CGame/src/main/cpp/Goods.cpp" "CMakeFiles/CGame.dir/src/main/cpp/Goods.cpp.obj" "gcc" "CMakeFiles/CGame.dir/src/main/cpp/Goods.cpp.obj.d"
