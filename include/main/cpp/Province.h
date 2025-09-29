@@ -9,6 +9,7 @@
 #include <vector>
 #include "Terrain.h"
 #include "TerrainGoods.h"
+#include "Config.h"
 class Company;
 class Good;
 
@@ -27,11 +28,15 @@ class Province {
     int strength; //dictates difficulty to take or colonise
     int population; //the population of the province
     int economicVal; //potential economic value (redevlop to be based on trade good and population)
+    int taxIncome;
+    int productionIncome;
     int income; //realised economic income, based on potential economic value, trade good and population
+
+    int taxEfficiency;
+    int productionEfficiency;
 
     public:
     Province(std::string nm, int y, int x, int stren, int val, Terrain terr); //province 
-    Province(std::string nm, int y, int x, int stren, int val, Terrain terr, int fixedGoodID); //province 
 
     void coloniseProvince(Company* coloniser, bool firstProv); //essentially a second constructor for when a province is colonised
 

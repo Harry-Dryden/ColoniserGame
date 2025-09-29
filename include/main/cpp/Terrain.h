@@ -41,4 +41,34 @@ inline char terrainToSymbol(Terrain terrain){
     return symbol;
 }
 
+inline int terrainToStrength(Terrain terrain){
+    char strength;
+    switch(terrain){
+        case Terrain::Sea:          strength = 0; break;
+        case Terrain::River:        strength = 0; break;
+        case Terrain::Coast:        strength = 40; break;
+        case Terrain::Island:       strength = 60; break;
+        case Terrain::Grassland:    strength = 60; break;
+        case Terrain::Desert:       strength = 120; break;
+        case Terrain::Hills:        strength = 80; break;
+        case Terrain::Mountains:    strength = 200; break;
+    }
+    return strength;
+}
+
+inline int terrainToValue(Terrain terrain){
+    char value;
+    switch(terrain){
+        case Terrain::Sea:          value = 0; break;
+        case Terrain::River:        value = 0; break;
+        case Terrain::Coast:        value = 1; break;
+        case Terrain::Island:       value = 1; break;
+        case Terrain::Grassland:    value = 3; break;
+        case Terrain::Desert:       value = 4; break;
+        case Terrain::Hills:        value = 2; break;
+        case Terrain::Mountains:    value = 4; break;
+    }
+    return value;
+}
+
 #endif

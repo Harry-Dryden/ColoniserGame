@@ -8,11 +8,7 @@ using namespace std;
 
 Province::Province(string nm, int y, int x, int stren, int val, Terrain terr)
     : name(nm), yPos(y), xPos(x), colonised(false), coastal(terr==Terrain::Coast), strength(stren), economicVal(val), terrain(terr),
-    owner(nullptr), tradeGood(&Goods::goods.at(0)), population(0), income(0){}
-
-Province::Province(string nm, int y, int x, int stren, int val, Terrain terr, int fixedGoodID)
-    : name(nm), yPos(y), xPos(x), colonised(false), strength(stren), economicVal(val), terrain(terr),
-    owner(nullptr), tradeGood(&Goods::goods.at(fixedGoodID)), population(0), income(0){}
+    owner(nullptr), tradeGood(&Goods::goods.at(0)), population(0), income(0), taxEfficiency(1), productionEfficiency(1){}
 
 void Province::coloniseProvince(Company* coloniser, bool firstProv){
     population = 10;
@@ -93,7 +89,7 @@ Terrain Province::getTerrain(){ //getter for province terrain (returns Terrain)
 }
 
 void Province::updatePopulation(){ //if province is owned, this updates the population within it
-    population+=(population*0.2); //rate of 2% growth - obviously needs to be tested, and eventually each province wants a population cap
+    population+=(population*Config::POPULATION_GROWTH_FACTOR); //rate of 2% growth - obviously needs to be tested, and eventually each province wants a population cap
 }
 
 void Province::setPopulation(int pop){ //sets the new population of the province - probably only for use when province is colonised, rest should be dynamic
@@ -109,6 +105,8 @@ void Province::setTradeGood(Good* newGood){
 }
 
 void Province::updateIncome(){ //updates the economic value of the province
+    taxIncome=(population/Config::TAX_FACTOR)*taxEfficiency;
     int goodVal = tradeGood->getValue();
-    income=(economicVal+goodVal)*(population/10);
+    productionIncome=(economicVal+goodVal)*(population/Config::PRODUCTION_FACTOR)*productionEfficiency;
+    income = taxIncome+productionIncome;
 }

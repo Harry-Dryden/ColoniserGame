@@ -15,6 +15,8 @@ namespace Config {
 
     //Province
     constexpr double POPULATION_GROWTH_FACTOR = 0.2;
+    constexpr int TAX_FACTOR = 100;
+    constexpr int PRODUCTION_FACTOR = 10;
 
 
     //MAP GENERATION
