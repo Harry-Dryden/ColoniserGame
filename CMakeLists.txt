@@ -3,6 +3,15 @@ project(CGame)
 
 set(CMAKE_CXX_STANDARD 14)
 
+include(FetchContent)
+FetchContent_Declare(
+    raylib
+    GIT_REPOSITORY https://github.com/raysan5/raylib.git
+    GIT_TAG 6.2
+    GIT_SHALLOW TRUE # Speeds up download by only grabbing the latest version
+)
+FetchContent_MakeAvailable(raylib)
+
 include_directories(${CMAKE_SOURCE_DIR}/include/main/cpp)
 
 add_executable(CGame
@@ -19,3 +28,5 @@ add_executable(CGame
     src/main/cpp/TerrainGoods.cpp
     src/main/cpp/MapGenerator.cpp
     )
+
+target_link_libraries(CGame PRIVATE raylib)

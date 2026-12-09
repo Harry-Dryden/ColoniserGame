@@ -29,6 +29,16 @@ int Company::getShips(){
     return ships;
 }
 
+int Company::getMoney()
+{
+    return money;
+}
+
+int Company::getPop()
+{
+    return population;
+}
+
 std::vector<Province*> Company::getOwnedProvinces(){ //getter for the company's owned provinces (returns a vector of Province pointers)
     return ownedProvinces;
 }

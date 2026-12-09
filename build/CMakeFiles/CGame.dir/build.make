@@ -282,6 +282,7 @@ CGame.exe: CMakeFiles/CGame.dir/src/main/cpp/ProvinceLoader.cpp.obj
 CGame.exe: CMakeFiles/CGame.dir/src/main/cpp/TerrainGoods.cpp.obj
 CGame.exe: CMakeFiles/CGame.dir/src/main/cpp/MapGenerator.cpp.obj
 CGame.exe: CMakeFiles/CGame.dir/build.make
+CGame.exe: _deps/raylib-build/raylib/libraylib.a
 CGame.exe: CMakeFiles/CGame.dir/linkLibs.rsp
 CGame.exe: CMakeFiles/CGame.dir/objects1.rsp
 CGame.exe: CMakeFiles/CGame.dir/link.txt

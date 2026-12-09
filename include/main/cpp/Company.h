@@ -42,6 +42,10 @@ class Company {
 
     int getShips();
 
+    int getMoney();
+
+    int getPop();
+
     std::vector<Province*> getOwnedProvinces();
 
     std::vector<Province*> getNeighbourProvinces();

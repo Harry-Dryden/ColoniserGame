@@ -3107,3 +3107,330 @@ events:
       Running the CXX compiler's linker: "C:/msys64/mingw64/x86_64-w64-mingw32/bin/ld.exe" "-v"
       GNU ld (GNU Binutils) 2.40
 ...
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/FindGit.cmake:86 (find_program)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/FetchContent.cmake:1874 (find_package)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/FetchContent.cmake:1609 (__FetchContent_populateSubbuild)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/FetchContent.cmake:2145:EVAL:2 (__FetchContent_doPopulation)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/FetchContent.cmake:2145 (cmake_language)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/FetchContent.cmake:2384 (__FetchContent_Populate)"
+      - "CMakeLists.txt:13 (FetchContent_MakeAvailable)"
+    mode: "program"
+    variable: "GIT_EXECUTABLE"
+    description: "Git command line client"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "git.cmd"
+      - "git"
+    candidate_directories:
+      - "C:/msys64/mingw64/bin/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/"
+      - "C:/Users/Bland/OneDrive/Documents/uniDocs/jdk-21.0.2/bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/PuTTY/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Python39/Scripts/"
+      - "C:/Python34/Scripts/"
+      - "C:/Users/Bland/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA Community Edition 2023.3.3/bin/"
+      - "C:/Program Files/JetBrains/CLion 2024.2.2/bin/"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2024.3/bin/"
+      - "C:/Users/Bland/AppData/Local/Python/bin/"
+      - "C:/Program Files/bin/"
+      - "C:/Program Files/sbin/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/bin/"
+      - "C:/Program Files (x86)/sbin/"
+      - "C:/Program Files (x86)/"
+      - "C:/Program Files/CMake/bin/"
+      - "C:/Program Files/CMake/sbin/"
+      - "C:/Program Files/CMake/"
+      - "C:/Program Files (x86)/CGame/bin/"
+      - "C:/Program Files (x86)/CGame/sbin/"
+      - "C:/Program Files (x86)/CGame/"
+      - "C:/Users/Bland/AppData/Local/Atlassian/SourceTree/git_local/bin/"
+    searched_directories:
+      - "C:/msys64/mingw64/bin/git.cmd.com"
+      - "C:/msys64/mingw64/bin/git.cmd.exe"
+      - "C:/msys64/mingw64/bin/git.cmd"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/git.cmd.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/git.cmd.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/git.cmd"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/git.cmd.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/git.cmd.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/git.cmd"
+      - "C:/Users/Bland/OneDrive/Documents/uniDocs/jdk-21.0.2/bin/git.cmd.com"
+      - "C:/Users/Bland/OneDrive/Documents/uniDocs/jdk-21.0.2/bin/git.cmd.exe"
+      - "C:/Users/Bland/OneDrive/Documents/uniDocs/jdk-21.0.2/bin/git.cmd"
+      - "C:/Windows/System32/git.cmd.com"
+      - "C:/Windows/System32/git.cmd.exe"
+      - "C:/Windows/System32/git.cmd"
+      - "C:/Windows/git.cmd.com"
+      - "C:/Windows/git.cmd.exe"
+      - "C:/Windows/git.cmd"
+      - "C:/Windows/System32/wbem/git.cmd.com"
+      - "C:/Windows/System32/wbem/git.cmd.exe"
+      - "C:/Windows/System32/wbem/git.cmd"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git.cmd.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git.cmd.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git.cmd"
+      - "C:/Windows/System32/OpenSSH/git.cmd.com"
+      - "C:/Windows/System32/OpenSSH/git.cmd.exe"
+      - "C:/Windows/System32/OpenSSH/git.cmd"
+      - "C:/Program Files/dotnet/git.cmd.com"
+      - "C:/Program Files/dotnet/git.cmd.exe"
+      - "C:/Program Files/dotnet/git.cmd"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/git.cmd.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/git.cmd.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/git.cmd"
+      - "C:/Program Files/PuTTY/git.cmd.com"
+      - "C:/Program Files/PuTTY/git.cmd.exe"
+      - "C:/Program Files/PuTTY/git.cmd"
+      - "C:/Program Files/Git/cmd/git.cmd.com"
+      - "C:/Program Files/Git/cmd/git.cmd.exe"
+      - "C:/Program Files/Git/cmd/git.cmd"
+      - "C:/Program Files/CMake/bin/git.cmd.com"
+      - "C:/Program Files/CMake/bin/git.cmd.exe"
+      - "C:/Program Files/CMake/bin/git.cmd"
+      - "C:/Python39/Scripts/git.cmd.com"
+      - "C:/Python39/Scripts/git.cmd.exe"
+      - "C:/Python39/Scripts/git.cmd"
+      - "C:/Python34/Scripts/git.cmd.com"
+      - "C:/Python34/Scripts/git.cmd.exe"
+      - "C:/Python34/Scripts/git.cmd"
+      - "C:/Users/Bland/AppData/Local/Programs/Microsoft VS Code/bin/git.cmd.com"
+      - "C:/Users/Bland/AppData/Local/Programs/Microsoft VS Code/bin/git.cmd.exe"
+      - "C:/Users/Bland/AppData/Local/Programs/Microsoft VS Code/bin/git.cmd"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA Community Edition 2023.3.3/bin/git.cmd.com"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA Community Edition 2023.3.3/bin/git.cmd.exe"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA Community Edition 2023.3.3/bin/git.cmd"
+      - "C:/Program Files/JetBrains/CLion 2024.2.2/bin/git.cmd.com"
+      - "C:/Program Files/JetBrains/CLion 2024.2.2/bin/git.cmd.exe"
+      - "C:/Program Files/JetBrains/CLion 2024.2.2/bin/git.cmd"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2024.3/bin/git.cmd.com"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2024.3/bin/git.cmd.exe"
+      - "C:/Program Files/JetBrains/IntelliJ IDEA 2024.3/bin/git.cmd"
+      - "C:/Users/Bland/AppData/Local/Python/bin/git.cmd.com"
+      - "C:/Users/Bland/AppData/Local/Python/bin/git.cmd.exe"
+      - "C:/Users/Bland/AppData/Local/Python/bin/git.cmd"
+      - "C:/Program Files/bin/git.cmd.com"
+      - "C:/Program Files/bin/git.cmd.exe"
+      - "C:/Program Files/bin/git.cmd"
+      - "C:/Program Files/sbin/git.cmd.com"
+      - "C:/Program Files/sbin/git.cmd.exe"
+      - "C:/Program Files/sbin/git.cmd"
+      - "C:/Program Files/git.cmd.com"
+      - "C:/Program Files/git.cmd.exe"
+      - "C:/Program Files/git.cmd"
+      - "C:/Program Files (x86)/bin/git.cmd.com"
+      - "C:/Program Files (x86)/bin/git.cmd.exe"
+      - "C:/Program Files (x86)/bin/git.cmd"
+      - "C:/Program Files (x86)/sbin/git.cmd.com"
+      - "C:/Program Files (x86)/sbin/git.cmd.exe"
+      - "C:/Program Files (x86)/sbin/git.cmd"
+      - "C:/Program Files (x86)/git.cmd.com"
+      - "C:/Program Files (x86)/git.cmd.exe"
+      - "C:/Program Files (x86)/git.cmd"
+      - "C:/Program Files/CMake/bin/git.cmd.com"
+      - "C:/Program Files/CMake/bin/git.cmd.exe"
+      - "C:/Program Files/CMake/bin/git.cmd"
+      - "C:/Program Files/CMake/sbin/git.cmd.com"
+      - "C:/Program Files/CMake/sbin/git.cmd.exe"
+      - "C:/Program Files/CMake/sbin/git.cmd"
+      - "C:/Program Files/CMake/git.cmd.com"
+      - "C:/Program Files/CMake/git.cmd.exe"
+      - "C:/Program Files/CMake/git.cmd"
+      - "C:/Program Files (x86)/CGame/bin/git.cmd.com"
+      - "C:/Program Files (x86)/CGame/bin/git.cmd.exe"
+      - "C:/Program Files (x86)/CGame/bin/git.cmd"
+      - "C:/Program Files (x86)/CGame/sbin/git.cmd.com"
+      - "C:/Program Files (x86)/CGame/sbin/git.cmd.exe"
+      - "C:/Program Files (x86)/CGame/sbin/git.cmd"
+      - "C:/Program Files (x86)/CGame/git.cmd.com"
+      - "C:/Program Files (x86)/CGame/git.cmd.exe"
+      - "C:/Program Files (x86)/CGame/git.cmd"
+      - "C:/Users/Bland/AppData/Local/Atlassian/SourceTree/git_local/bin/git.cmd.com"
+      - "C:/Users/Bland/AppData/Local/Atlassian/SourceTree/git_local/bin/git.cmd.exe"
+      - "C:/Users/Bland/AppData/Local/Atlassian/SourceTree/git_local/bin/git.cmd"
+      - "C:/msys64/mingw64/bin/git.com"
+      - "C:/msys64/mingw64/bin/git.exe"
+      - "C:/msys64/mingw64/bin/git"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/git.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/git.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/java8path/git"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/git.com"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/git.exe"
+      - "C:/Program Files (x86)/Common Files/Oracle/Java/javapath/git"
+      - "C:/Users/Bland/OneDrive/Documents/uniDocs/jdk-21.0.2/bin/git.com"
+      - "C:/Users/Bland/OneDrive/Documents/uniDocs/jdk-21.0.2/bin/git.exe"
+      - "C:/Users/Bland/OneDrive/Documents/uniDocs/jdk-21.0.2/bin/git"
+      - "C:/Windows/System32/git.com"
+      - "C:/Windows/System32/git.exe"
+      - "C:/Windows/System32/git"
+      - "C:/Windows/git.com"
+      - "C:/Windows/git.exe"
+      - "C:/Windows/git"
+      - "C:/Windows/System32/wbem/git.com"
+      - "C:/Windows/System32/wbem/git.exe"
+      - "C:/Windows/System32/wbem/git"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/git"
+      - "C:/Windows/System32/OpenSSH/git.com"
+      - "C:/Windows/System32/OpenSSH/git.exe"
+      - "C:/Windows/System32/OpenSSH/git"
+      - "C:/Program Files/dotnet/git.com"
+      - "C:/Program Files/dotnet/git.exe"
+      - "C:/Program Files/dotnet/git"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/git.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/git.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/git"
+      - "C:/Program Files/PuTTY/git.com"
+      - "C:/Program Files/PuTTY/git.exe"
+      - "C:/Program Files/PuTTY/git"
+      - "C:/Program Files/Git/cmd/git.com"
+    found: "C:/Program Files/Git/cmd/git.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\msys64\\mingw64\\bin"
+        - "C:\\msys64\\mingw64\\bin"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\Users\\Bland\\OneDrive\\Documents\\uniDocs\\jdk-21.0.2\\bin"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\PuTTY\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath"
+        - "C:\\WINDOWS\\system32"
+        - "C:\\WINDOWS"
+        - "C:\\WINDOWS\\System32\\Wbem"
+        - "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\WINDOWS\\System32\\OpenSSH\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Python39\\Scripts"
+        - "C:\\Python34\\Scripts"
+        - "C:\\Users\\Bland\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA Community Edition 2023.3.3\\bin"
+        - "C:\\Program Files\\JetBrains\\CLion 2024.2.2\\bin"
+        - "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2024.3\\bin"
+        - "C:\\Users\\Bland\\AppData\\Local\\Python\\bin"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/CGame"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Program Files/CMake"
+        - "C:/Program Files (x86)/CGame"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/Internal/CheckSourceCompiles.cmake:104 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CheckCCompilerFlag.cmake:105 (cmake_check_compiler_flag)"
+      - "build/_deps/raylib-src/cmake/AddIfFlagCompiles.cmake:3 (CHECK_C_COMPILER_FLAG)"
+      - "build/_deps/raylib-src/cmake/CompilerFlags.cmake:5 (add_if_flag_compiles)"
+      - "build/_deps/raylib-src/CMakeLists.txt:26 (include)"
+    checks:
+      - "Performing Test COMPILER_HAS_THOSE_TOGGLES"
+    directories:
+      source: "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/CMakeFiles/CMakeScratch/TryCompile-2r68wp"
+      binary: "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/CMakeFiles/CMakeScratch/TryCompile-2r68wp"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/_deps/raylib-src/cmake"
+    buildResult:
+      variable: "COMPILER_HAS_THOSE_TOGGLES"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/CMakeFiles/CMakeScratch/TryCompile-2r68wp'
+        
+        Run Build Command(s): "C:/Program Files/CMake/bin/cmake.exe" -E env VERBOSE=1 C:/msys64/mingw64/bin/mingw32-make.exe -f Makefile cmTC_b4650/fast
+        mingw32-make[1]: Entering directory 'C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/CMakeFiles/CMakeScratch/TryCompile-2r68wp'
+        C:/msys64/mingw64/bin/mingw32-make.exe  -f CMakeFiles\\cmTC_b4650.dir\\build.make CMakeFiles/cmTC_b4650.dir/build
+        mingw32-make[2]: Entering directory 'C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/CMakeFiles/CMakeScratch/TryCompile-2r68wp'
+        Building C object CMakeFiles/cmTC_b4650.dir/src.c.obj
+        C:\\msys64\\mingw64\\bin\\gcc.exe -DCOMPILER_HAS_THOSE_TOGGLES  -Werror=pointer-arith -o CMakeFiles\\cmTC_b4650.dir\\src.c.obj -c C:\\Users\\Bland\\OneDrive\\Documents\\colonise\\CGame\\build\\CMakeFiles\\CMakeScratch\\TryCompile-2r68wp\\src.c
+        Linking C executable cmTC_b4650.exe
+        "C:\\Program Files\\CMake\\bin\\cmake.exe" -E cmake_link_script CMakeFiles\\cmTC_b4650.dir\\link.txt --verbose=1
+        "C:\\Program Files\\CMake\\bin\\cmake.exe" -E rm -f CMakeFiles\\cmTC_b4650.dir/objects.a
+        C:\\msys64\\mingw64\\bin\\ar.exe qc CMakeFiles\\cmTC_b4650.dir/objects.a @CMakeFiles\\cmTC_b4650.dir\\objects1.rsp
+        C:\\msys64\\mingw64\\bin\\gcc.exe -Wl,--whole-archive CMakeFiles\\cmTC_b4650.dir/objects.a -Wl,--no-whole-archive -o cmTC_b4650.exe -Wl,--out-implib,libcmTC_b4650.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\\cmTC_b4650.dir\\linkLibs.rsp
+        mingw32-make[2]: Leaving directory 'C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/CMakeFiles/CMakeScratch/TryCompile-2r68wp'
+        mingw32-make[1]: Leaving directory 'C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/CMakeFiles/CMakeScratch/TryCompile-2r68wp'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/Internal/CheckSourceCompiles.cmake:104 (try_compile)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/CheckCSourceCompiles.cmake:103 (cmake_check_source_compiles)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/FindThreads.cmake:97 (check_c_source_compiles)"
+      - "C:/Program Files/CMake/share/cmake-4.1/Modules/FindThreads.cmake:163 (_threads_check_libc)"
+      - "build/_deps/raylib-src/src/external/glfw/CMakeLists.txt:48 (find_package)"
+    checks:
+      - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
+    directories:
+      source: "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/CMakeFiles/CMakeScratch/TryCompile-wedu28"
+      binary: "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/CMakeFiles/CMakeScratch/TryCompile-wedu28"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "-fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith "
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/_deps/raylib-src/cmake;C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/_deps/raylib-src/src/external/glfw/CMake/modules"
+    buildResult:
+      variable: "CMAKE_HAVE_LIBC_PTHREAD"
+      cached: true
+      stdout: |
+        Change Dir: 'C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/CMakeFiles/CMakeScratch/TryCompile-wedu28'
+        
+        Run Build Command(s): "C:/Program Files/CMake/bin/cmake.exe" -E env VERBOSE=1 C:/msys64/mingw64/bin/mingw32-make.exe -f Makefile cmTC_9fd80/fast
+        mingw32-make[1]: Entering directory 'C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/CMakeFiles/CMakeScratch/TryCompile-wedu28'
+        C:/msys64/mingw64/bin/mingw32-make.exe  -f CMakeFiles\\cmTC_9fd80.dir\\build.make CMakeFiles/cmTC_9fd80.dir/build
+        mingw32-make[2]: Entering directory 'C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/CMakeFiles/CMakeScratch/TryCompile-wedu28'
+        Building C object CMakeFiles/cmTC_9fd80.dir/src.c.obj
+        C:\\msys64\\mingw64\\bin\\gcc.exe -DCMAKE_HAVE_LIBC_PTHREAD  -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith   -std=gnu99 -o CMakeFiles\\cmTC_9fd80.dir\\src.c.obj -c C:\\Users\\Bland\\OneDrive\\Documents\\colonise\\CGame\\build\\CMakeFiles\\CMakeScratch\\TryCompile-wedu28\\src.c
+        Linking C executable cmTC_9fd80.exe
+        "C:\\Program Files\\CMake\\bin\\cmake.exe" -E cmake_link_script CMakeFiles\\cmTC_9fd80.dir\\link.txt --verbose=1
+        "C:\\Program Files\\CMake\\bin\\cmake.exe" -E rm -f CMakeFiles\\cmTC_9fd80.dir/objects.a
+        C:\\msys64\\mingw64\\bin\\ar.exe qc CMakeFiles\\cmTC_9fd80.dir/objects.a @CMakeFiles\\cmTC_9fd80.dir\\objects1.rsp
+        C:\\msys64\\mingw64\\bin\\gcc.exe -fno-strict-aliasing -Werror=implicit-function-declaration -Werror=pointer-arith   -Wl,--whole-archive CMakeFiles\\cmTC_9fd80.dir/objects.a -Wl,--no-whole-archive -o cmTC_9fd80.exe -Wl,--out-implib,libcmTC_9fd80.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\\cmTC_9fd80.dir\\linkLibs.rsp
+        mingw32-make[2]: Leaving directory 'C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/CMakeFiles/CMakeScratch/TryCompile-wedu28'
+        mingw32-make[1]: Leaving directory 'C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/CMakeFiles/CMakeScratch/TryCompile-wedu28'
+        
+      exitCode: 0
+...

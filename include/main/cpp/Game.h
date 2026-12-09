@@ -8,12 +8,21 @@
 #include <vector>
 #include <string>
 #include <memory>
+#include "raylib.h"
 #include "Company.h"
 #include "Province.h"
 #include "Terrain.h"
 #include "AIController.h"
 //#include "ProvinceLoader.h"
 #include "MapGenerator.h"
+
+enum GameState {
+    NAME_ENTRY,
+    MENU,
+    OUR_COUNTRY,
+    PROVINCE_MAP,
+    CURRENT_COUNTRIES,
+};
 
 class Game {
     private:
@@ -22,13 +31,20 @@ class Game {
     std::vector<std::unique_ptr<AIController>> aiControllers;
     std::vector<std::vector<std::unique_ptr<Province>>> provinces;
     int turn;
+    
+    GameState state;
+    Camera2D mapCamera = { 0 };
 
     public:
     Game(std::string playerName);
 
-    void run();
+    void initGame();
 
-    void displayMenu();
+    bool run();
+
+    void displayTurn();
+
+    int displayOptionMenu();
 
     void showColonisableProvinces();
 
@@ -36,7 +52,9 @@ class Game {
 
     void showOurProvinces();
 
-    void showMap();
+    int showMap();
+
+    Color getTerrainColour(Terrain t);
 
     void handleColonisation();
 

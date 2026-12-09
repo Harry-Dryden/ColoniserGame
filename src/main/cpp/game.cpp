@@ -6,7 +6,8 @@ using namespace std;
 Game::Game(string playerName){ //Game constructor, taking in the player's company's name as a string
     char playerNameChar = playerName[0];
     turn=1;
-    provinces = std::move(MapGenerator::generate(80, 40)); //generate the 2D vector of provinces
+    state = MENU;
+    provinces = std::move(MapGenerator::generate(160, 160)); //generate the 2D vector of provinces
     companies.push_back(std::make_unique<Company>(playerName, playerNameChar)); //add the player's company to companies
     playerCompany = companies[0].get(); //set the player company as a special var for readability
     companies.push_back(std::make_unique<Company>("Castillian Charter Co.", 'C')); //add AI Companies
@@ -17,14 +18,18 @@ Game::Game(string playerName){ //Game constructor, taking in the player's compan
     aiControllers.push_back(std::make_unique<AIController>(companies.back().get()));
 }
 
-void Game::run(){ //main game loop
-    cout<<"Welcome to Coloniser!\n";
-    while(true){
-        cout<< "=|=|=|=|= Turn:" << turn << " =|=|=|=|=\n";
-        playerCompany->displayStatus();
-        displayMenu();
-        int choice;
-        cin>>choice;
+void Game::initGame(){
+    mapCamera.zoom = 1.0f;
+}
+
+bool Game::run(){
+
+    BeginDrawing();
+    ClearBackground(RAYWHITE);
+        //playerCompany->displayStatus();
+    displayTurn();
+    if(state == MENU){
+        int choice = displayOptionMenu();
         switch(choice){
             case 1:
             //FOR LOOP FOR OTHER COMPANIES
@@ -43,6 +48,7 @@ void Game::run(){ //main game loop
                 break;
             case 5:
                 showMap();
+                state = PROVINCE_MAP;
                 break;
             case 6:
                 handleColonisation();
@@ -53,24 +59,72 @@ void Game::run(){ //main game loop
                 break;
             case 0:
                 cout<< "Exiting game.";
-                return;
+                return false;
+            case -1:
+                break;
             default:
                 cout<<"Invalid input.\n";
-        }
+            }
     }
+    else if (state==PROVINCE_MAP){
+        int mapChoice = 0;
+        mapChoice = showMap();
+        if (mapChoice == 1){
+            state = MENU;
+        }
+
+    }
+    EndDrawing();
+    return true;
 }
 
-void Game::displayMenu(){ //displays the game menu
-    cout << "What would you like to do?\n";
-    cout << "1. Show company statuses;\n";
-    cout << "2. Show our provinces;\n";
-    cout << "3. Show colonisable provinces;\n";
-    cout << "4. Show all provinces;\n";
-    cout << "5. Show the province map;\n";
-    cout << "6. Attempt to colonise a new province;\n";
-    cout << "7. End your turn;\n";
-    cout << "0. Exit the game;\n";
-    cout << "Choice: ";
+void Game::displayTurn(){
+    std::string name = playerCompany->getName().c_str();
+    std::string money = std::to_string(playerCompany->getMoney());
+    std::string pop = std::to_string(playerCompany->getPop());
+    std::string turnStatus = "Country: " + name + " === Turn: " + std::to_string(turn) + " === Money: " + money + " === Population: " + pop;
+    DrawText(turnStatus.c_str(), 40, 20, 20, BLACK);
+    }
+
+int Game::displayOptionMenu(){ //displays the game menu
+    struct MenuOption {
+        int id;
+        std::string label;
+        KeyboardKey shortcut;
+    };
+    if (state = MENU){
+        std::vector<MenuOption> options = {
+            { 1, "1. Show company statuses", KEY_ONE },
+            { 2, "2. Show our provinces", KEY_TWO },
+            { 3, "3. Show colonisable provinces", KEY_THREE },
+            { 5, "5. Show the province map", KEY_FIVE },
+            { 6, "6. Attempt to colonise a new province", KEY_SIX },
+            { 7, "7. End your turn", KEY_SEVEN },
+            { 0, "0. Exit the game", KEY_ZERO }
+        };
+
+        DrawText("What would you like to do?", 40, 50 , 28, BLACK);
+        int selectedChoice = -1; // -1 means no choice made on this frame
+
+        for (int i = 0; i < options.size(); i++) {
+            Rectangle btnRect = { 40.0f, 100.0f + (i * 52.0f), 500.0f, 42.0f };
+
+            // Draw button background & border
+            DrawRectangleRec(btnRect, LIGHTGRAY);
+            DrawRectangleLinesEx(btnRect, 2, DARKGRAY);
+
+            // Draw button text
+            DrawText(options[i].label.c_str(), (int)(btnRect.x + 12), (int)(btnRect.y + 9), 24, BLACK);
+
+            // Check if corresponding number key was pressed
+            if (IsKeyPressed(options[i].shortcut)) {
+                selectedChoice = options[i].id;
+            }
+        }
+
+        return selectedChoice;
+    }
+    return -1;
 }
 
 void Game::showColonisableProvinces(){ //shows the provinces which are currently colonisable for the player
@@ -113,21 +167,73 @@ void Game::showOurProvinces(){ //shows all of the player company's provinces
     }
 }
 
-void Game::showMap(){ //shows the game map using symbols for each terrain, and using a company's name where a company owns a province (should be a char instead of the whole string)
+int Game::showMap(){ //shows the game map using symbols for each terrain, and using a company's name where a company owns a province (should be a char instead of the whole string)
+    float startX = 0.0f;   // Left margin of the map
+    float startY = 80.0f;   // Top margin of the map
+    float tileSize = 16.0f; // Width & height of each province square
+    
+    float scrollSpeed = 400.0f * GetFrameTime();
+
+    if (IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
+        Vector2 delta = GetMouseDelta();
+        mapCamera.target.x -= delta.x / mapCamera.zoom;
+        mapCamera.target.y -= delta.y / mapCamera.zoom;
+    }
+
+    BeginMode2D(mapCamera);
+
     for(int y=0; y<provinces.size(); ++y){
         for(int x=0; x<provinces[y].size(); ++x){
+            Province* prov = provinces[y][x].get();
+
+            Rectangle provTile = {
+                startX + (x * tileSize),
+                startY + (y * tileSize),
+                tileSize,
+                tileSize
+            };
+            Color tileColour = getTerrainColour(prov->getTerrain());
+            DrawRectangleRec(provTile, tileColour);                        
+
             Company* owner = provinces[y][x]->getOwner();
-            if(owner!=nullptr){
-                std::cout << owner->getNameChar() <<" ";
-            } else {
-                Terrain provinceTerrain = provinces[y][x]->getTerrain();
-                char symbol = terrainToSymbol(provinceTerrain);
-                std::cout << symbol <<" ";
+            char displayChar = (owner != nullptr) 
+                ? owner->getNameChar() 
+                : terrainToSymbol(prov->getTerrain());
+
+            char textStr[2] = { displayChar, '\0' };
+            
+            // Optional: Highlight owned tiles with a thicker colored border
+            if (owner != nullptr) {
+                DrawRectangleLinesEx(provTile, 1.0f, RED);
             }
+            DrawText(textStr, provTile.x + 2, provTile.y + 2, 14, BLACK);
         }
-        std::cout << "\n" ;
+    }
+    EndMode2D();
+
+    DrawRectangle(0, 0, GetScreenWidth(), 70, RAYWHITE);
+    DrawText("Here is the map my Lord! Press Enter to return to the menu!", 40, 40, 20, BLACK);
+    
+    if (IsKeyPressed(KEY_ENTER)){
+        return 1;
+    }
+    return 0;
+}
+
+Color Game::getTerrainColour(Terrain t) {
+    switch (t) {
+        case Terrain::Sea:          return DARKBLUE;
+        case Terrain::River:        return BLUE;
+        case Terrain::Coast:        return YELLOW;
+        case Terrain::Island:       return GREEN;
+        case Terrain::Grassland:    return { 144, 238, 144, 255 }; // Light Green
+        case Terrain::Desert:       return YELLOW;
+        case Terrain::Hills:        return DARKGREEN;
+        case Terrain::Mountains:    return DARKGRAY;
+        default:                    return LIGHTGRAY;
     }
 }
+
 
 void Game::handleColonisation(){ //handles colonisation input
     cout << "Enter the y of the province to colonise: ";
