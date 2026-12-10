@@ -15,7 +15,8 @@
 		[
 			"add_executable",
 			"target_link_libraries",
-			"include_directories"
+			"include_directories",
+			"target_include_directories"
 		],
 		"files" : 
 		[
@@ -30,13 +31,13 @@
 			{
 				"command" : 0,
 				"file" : 0,
-				"line" : 17,
+				"line" : 25,
 				"parent" : 0
 			},
 			{
 				"command" : 1,
 				"file" : 0,
-				"line" : 32,
+				"line" : 40,
 				"parent" : 0
 			},
 			{
@@ -51,7 +52,13 @@
 			{
 				"command" : 2,
 				"file" : 0,
-				"line" : 15,
+				"line" : 23,
+				"parent" : 0
+			},
+			{
+				"command" : 3,
+				"file" : 0,
+				"line" : 41,
 				"parent" : 0
 			}
 		]
@@ -62,7 +69,7 @@
 			"compileCommandFragments" : 
 			[
 				{
-					"fragment" : "-g -std=gnu++14"
+					"fragment" : "-g -std=gnu++20"
 				}
 			],
 			"defines" : 
@@ -83,6 +90,10 @@
 					"path" : "C:/Users/Bland/OneDrive/Documents/colonise/CGame/include/main/cpp"
 				},
 				{
+					"backtrace" : 6,
+					"path" : "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/_deps/fastnoiselite-src/Cpp"
+				},
+				{
 					"backtrace" : 2,
 					"path" : "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/_deps/raylib-src/src"
 				}
@@ -94,7 +105,7 @@
 				[
 					1
 				],
-				"standard" : "14"
+				"standard" : "20"
 			},
 			"sourceIndexes" : 
 			[

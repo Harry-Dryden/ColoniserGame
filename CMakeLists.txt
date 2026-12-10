@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.29)
 project(CGame)
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 20)
 
 include(FetchContent)
 FetchContent_Declare(
@@ -11,6 +11,14 @@ FetchContent_Declare(
     GIT_SHALLOW TRUE # Speeds up download by only grabbing the latest version
 )
 FetchContent_MakeAvailable(raylib)
+
+FetchContent_Declare(
+    fastnoiselite
+    GIT_REPOSITORY https://github.com/Auburn/FastNoiseLite
+    GIT_TAG master
+    GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(fastnoiselite)
 
 include_directories(${CMAKE_SOURCE_DIR}/include/main/cpp)
 
@@ -30,3 +38,4 @@ add_executable(CGame
     )
 
 target_link_libraries(CGame PRIVATE raylib)
+target_include_directories(CGame PRIVATE ${fastnoiselite_SOURCE_DIR}/Cpp)

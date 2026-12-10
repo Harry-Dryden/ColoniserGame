@@ -223,12 +223,14 @@ int Game::showMap(){ //shows the game map using symbols for each terrain, and us
 Color Game::getTerrainColour(Terrain t) {
     switch (t) {
         case Terrain::Sea:          return DARKBLUE;
-        case Terrain::River:        return BLUE;
-        case Terrain::Coast:        return YELLOW;
-        case Terrain::Island:       return GREEN;
-        case Terrain::Grassland:    return { 144, 238, 144, 255 }; // Light Green
+        case Terrain::Coast:        return { 144, 238, 144, 255 };
+        case Terrain::Island:       return YELLOW;
+        case Terrain::Grassland:    return GREEN;
         case Terrain::Desert:       return YELLOW;
-        case Terrain::Hills:        return DARKGREEN;
+        case Terrain::Hills:        return LIGHTGRAY;
+        case Terrain::Tundra:       return WHITE;
+        case Terrain::Wetland:      return BLUE;
+        case Terrain::Forest:       return DARKGREEN;
         case Terrain::Mountains:    return DARKGRAY;
         default:                    return LIGHTGRAY;
     }

@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/_deps/fastnoiselite-subbuild/CMakeFiles/fastnoiselite-populate"
+		},
+		{
+			"file" : "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/_deps/fastnoiselite-subbuild/CMakeFiles/fastnoiselite-populate.rule"
+		},
+		{
+			"file" : "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/_deps/fastnoiselite-subbuild/CMakeFiles/fastnoiselite-populate-complete.rule"
+		},
+		{
+			"file" : "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/_deps/fastnoiselite-subbuild/fastnoiselite-populate-prefix/src/fastnoiselite-populate-stamp/fastnoiselite-populate-build.rule"
+		},
+		{
+			"file" : "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/_deps/fastnoiselite-subbuild/fastnoiselite-populate-prefix/src/fastnoiselite-populate-stamp/fastnoiselite-populate-configure.rule"
+		},
+		{
+			"file" : "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/_deps/fastnoiselite-subbuild/fastnoiselite-populate-prefix/src/fastnoiselite-populate-stamp/fastnoiselite-populate-download.rule"
+		},
+		{
+			"file" : "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/_deps/fastnoiselite-subbuild/fastnoiselite-populate-prefix/src/fastnoiselite-populate-stamp/fastnoiselite-populate-install.rule"
+		},
+		{
+			"file" : "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/_deps/fastnoiselite-subbuild/fastnoiselite-populate-prefix/src/fastnoiselite-populate-stamp/fastnoiselite-populate-mkdir.rule"
+		},
+		{
+			"file" : "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/_deps/fastnoiselite-subbuild/fastnoiselite-populate-prefix/src/fastnoiselite-populate-stamp/fastnoiselite-populate-patch.rule"
+		},
+		{
+			"file" : "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/_deps/fastnoiselite-subbuild/fastnoiselite-populate-prefix/src/fastnoiselite-populate-stamp/fastnoiselite-populate-test.rule"
+		},
+		{
+			"file" : "C:/Users/Bland/OneDrive/Documents/colonise/CGame/build/_deps/fastnoiselite-subbuild/fastnoiselite-populate-prefix/src/fastnoiselite-populate-stamp/fastnoiselite-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"fastnoiselite-populate"
+		],
+		"name" : "fastnoiselite-populate"
+	}
+}

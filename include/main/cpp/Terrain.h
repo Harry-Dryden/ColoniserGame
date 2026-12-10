@@ -3,7 +3,6 @@
 
 enum class Terrain{ //terrain to be used
     Sea,
-    River,
     Coast,
     Island,
     Grassland,
@@ -18,7 +17,6 @@ enum class Terrain{ //terrain to be used
 inline std::string terrainToString(Terrain terrain){
         switch (terrain) {
         case Terrain::Sea:       return "Sea";
-        case Terrain::River:     return "River";
         case Terrain::Coast:     return "Coast";
         case Terrain::Island:    return "Island";
         case Terrain::Grassland: return "Grassland";
@@ -36,12 +34,11 @@ inline char terrainToSymbol(Terrain terrain){
     char symbol;
     switch(terrain){
         case Terrain::Sea:          symbol = '~'; break;
-        case Terrain::River:        symbol = '='; break;
         case Terrain::Coast:        symbol = '#'; break;
         case Terrain::Island:       symbol = 'o'; break;
         case Terrain::Grassland:    symbol = '"'; break;
         case Terrain::Forest:       symbol = 'T'; break;
-        case Terrain::Wetland:      symbol = '|'; break;           
+        case Terrain::Wetland:      symbol = 'i'; break;           
         case Terrain::Desert:       symbol = '.'; break;
         case Terrain::Tundra:       symbol = '*'; break;   
         case Terrain::Hills:        symbol = '^'; break;
@@ -54,7 +51,6 @@ inline int terrainToStrength(Terrain terrain){
     char strength;
     switch(terrain){
         case Terrain::Sea:          strength = 0; break;
-        case Terrain::River:        strength = 0; break;
         case Terrain::Coast:        strength = 40; break;
         case Terrain::Island:       strength = 60; break;
         case Terrain::Grassland:    strength = 60; break;
@@ -72,7 +68,6 @@ inline int terrainToValue(Terrain terrain){
     char value;
     switch(terrain){
         case Terrain::Sea:          value = 0; break;
-        case Terrain::River:        value = 0; break;
         case Terrain::Coast:        value = 1; break;
         case Terrain::Island:       value = 1; break;
         case Terrain::Grassland:    value = 3; break;

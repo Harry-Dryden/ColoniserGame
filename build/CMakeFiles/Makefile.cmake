@@ -102,6 +102,7 @@ set(CMAKE_MAKEFILE_OUTPUTS
 # Byproducts of CMake generate step:
 set(CMAKE_MAKEFILE_PRODUCTS
   "_deps/raylib-subbuild/CMakeLists.txt"
+  "_deps/fastnoiselite-subbuild/CMakeLists.txt"
   "CMakeFiles/CMakeDirectoryInformation.cmake"
   "_deps/raylib-build/CMakeFiles/CMakeDirectoryInformation.cmake"
   "_deps/raylib-build/raylib/raylib.pc"
