@@ -35,6 +35,8 @@ add_executable(CGame
     src/main/cpp/ProvinceLoader.cpp
     src/main/cpp/TerrainGoods.cpp
     src/main/cpp/MapGenerator.cpp
+    src/main/cpp/Agent.cpp
+    src/main/cpp/Explorer.cpp
     )
 
 target_link_libraries(CGame PRIVATE raylib)

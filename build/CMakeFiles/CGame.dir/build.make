@@ -251,6 +251,36 @@ CMakeFiles/CGame.dir/src/main/cpp/MapGenerator.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/CGame.dir/src/main/cpp/MapGenerator.cpp.s"
 	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\Bland\OneDrive\Documents\colonise\CGame\src\main\cpp\MapGenerator.cpp -o CMakeFiles\CGame.dir\src\main\cpp\MapGenerator.cpp.s
 
+CMakeFiles/CGame.dir/src/main/cpp/Agent.cpp.obj: CMakeFiles/CGame.dir/flags.make
+CMakeFiles/CGame.dir/src/main/cpp/Agent.cpp.obj: CMakeFiles/CGame.dir/includes_CXX.rsp
+CMakeFiles/CGame.dir/src/main/cpp/Agent.cpp.obj: C:/Users/Bland/OneDrive/Documents/colonise/CGame/src/main/cpp/Agent.cpp
+CMakeFiles/CGame.dir/src/main/cpp/Agent.cpp.obj: CMakeFiles/CGame.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Bland\OneDrive\Documents\colonise\CGame\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/CGame.dir/src/main/cpp/Agent.cpp.obj"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/CGame.dir/src/main/cpp/Agent.cpp.obj -MF CMakeFiles\CGame.dir\src\main\cpp\Agent.cpp.obj.d -o CMakeFiles\CGame.dir\src\main\cpp\Agent.cpp.obj -c C:\Users\Bland\OneDrive\Documents\colonise\CGame\src\main\cpp\Agent.cpp
+
+CMakeFiles/CGame.dir/src/main/cpp/Agent.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/CGame.dir/src/main/cpp/Agent.cpp.i"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\Bland\OneDrive\Documents\colonise\CGame\src\main\cpp\Agent.cpp > CMakeFiles\CGame.dir\src\main\cpp\Agent.cpp.i
+
+CMakeFiles/CGame.dir/src/main/cpp/Agent.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/CGame.dir/src/main/cpp/Agent.cpp.s"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\Bland\OneDrive\Documents\colonise\CGame\src\main\cpp\Agent.cpp -o CMakeFiles\CGame.dir\src\main\cpp\Agent.cpp.s
+
+CMakeFiles/CGame.dir/src/main/cpp/Explorer.cpp.obj: CMakeFiles/CGame.dir/flags.make
+CMakeFiles/CGame.dir/src/main/cpp/Explorer.cpp.obj: CMakeFiles/CGame.dir/includes_CXX.rsp
+CMakeFiles/CGame.dir/src/main/cpp/Explorer.cpp.obj: C:/Users/Bland/OneDrive/Documents/colonise/CGame/src/main/cpp/Explorer.cpp
+CMakeFiles/CGame.dir/src/main/cpp/Explorer.cpp.obj: CMakeFiles/CGame.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\Bland\OneDrive\Documents\colonise\CGame\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/CGame.dir/src/main/cpp/Explorer.cpp.obj"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/CGame.dir/src/main/cpp/Explorer.cpp.obj -MF CMakeFiles\CGame.dir\src\main\cpp\Explorer.cpp.obj.d -o CMakeFiles\CGame.dir\src\main\cpp\Explorer.cpp.obj -c C:\Users\Bland\OneDrive\Documents\colonise\CGame\src\main\cpp\Explorer.cpp
+
+CMakeFiles/CGame.dir/src/main/cpp/Explorer.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/CGame.dir/src/main/cpp/Explorer.cpp.i"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\Bland\OneDrive\Documents\colonise\CGame\src\main\cpp\Explorer.cpp > CMakeFiles\CGame.dir\src\main\cpp\Explorer.cpp.i
+
+CMakeFiles/CGame.dir/src/main/cpp/Explorer.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/CGame.dir/src/main/cpp/Explorer.cpp.s"
+	C:\msys64\mingw64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\Bland\OneDrive\Documents\colonise\CGame\src\main\cpp\Explorer.cpp -o CMakeFiles\CGame.dir\src\main\cpp\Explorer.cpp.s
+
 # Object files for target CGame
 CGame_OBJECTS = \
 "CMakeFiles/CGame.dir/src/main/cpp/main.cpp.obj" \
@@ -264,7 +294,9 @@ CGame_OBJECTS = \
 "CMakeFiles/CGame.dir/src/main/cpp/Province.cpp.obj" \
 "CMakeFiles/CGame.dir/src/main/cpp/ProvinceLoader.cpp.obj" \
 "CMakeFiles/CGame.dir/src/main/cpp/TerrainGoods.cpp.obj" \
-"CMakeFiles/CGame.dir/src/main/cpp/MapGenerator.cpp.obj"
+"CMakeFiles/CGame.dir/src/main/cpp/MapGenerator.cpp.obj" \
+"CMakeFiles/CGame.dir/src/main/cpp/Agent.cpp.obj" \
+"CMakeFiles/CGame.dir/src/main/cpp/Explorer.cpp.obj"
 
 # External object files for target CGame
 CGame_EXTERNAL_OBJECTS =
@@ -281,12 +313,14 @@ CGame.exe: CMakeFiles/CGame.dir/src/main/cpp/Province.cpp.obj
 CGame.exe: CMakeFiles/CGame.dir/src/main/cpp/ProvinceLoader.cpp.obj
 CGame.exe: CMakeFiles/CGame.dir/src/main/cpp/TerrainGoods.cpp.obj
 CGame.exe: CMakeFiles/CGame.dir/src/main/cpp/MapGenerator.cpp.obj
+CGame.exe: CMakeFiles/CGame.dir/src/main/cpp/Agent.cpp.obj
+CGame.exe: CMakeFiles/CGame.dir/src/main/cpp/Explorer.cpp.obj
 CGame.exe: CMakeFiles/CGame.dir/build.make
 CGame.exe: _deps/raylib-build/raylib/libraylib.a
 CGame.exe: CMakeFiles/CGame.dir/linkLibs.rsp
 CGame.exe: CMakeFiles/CGame.dir/objects1.rsp
 CGame.exe: CMakeFiles/CGame.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\Bland\OneDrive\Documents\colonise\CGame\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX executable CGame.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\Bland\OneDrive\Documents\colonise\CGame\build\CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Linking CXX executable CGame.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\CGame.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

@@ -13,7 +13,6 @@
 #include "Province.h"
 #include "Terrain.h"
 #include "AIController.h"
-//#include "ProvinceLoader.h"
 #include "MapGenerator.h"
 
 enum GameState {
@@ -41,6 +40,8 @@ class Game {
     void initGame();
 
     bool run();
+
+    std::vector<std::pair<int,int>> setCompanyStartPositions(int mapHeight, int minGap, int xGap, int compCount);
 
     void displayTurn();
 

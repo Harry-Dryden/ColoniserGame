@@ -7,7 +7,7 @@
 using namespace std;
 
 Province::Province(string nm, int y, int x, int stren, int val, float elevation, Terrain terr)
-    : name(nm), yPos(y), xPos(x), colonised(false), strength(stren), economicVal(val), height(elevation), terrain(terr),
+    : name(nm), yPos(y), xPos(x), colonised(false), coastal(false), river(false), strength(stren), economicVal(val), height(elevation), terrain(terr),
     owner(nullptr), tradeGood(&Goods::goods.at(0)), population(0), income(0), taxEfficiency(1), productionEfficiency(1){}
 
 void Province::coloniseProvince(Company* coloniser, bool firstProv){
@@ -27,7 +27,6 @@ void Province::coloniseProvince(Company* coloniser, bool firstProv){
         }
         owner = coloniser;
         colonised = true;
-        coastal = false; //this province is no longer colonisable via coast
         this->updateIncome();
 }
 
@@ -80,6 +79,11 @@ int Province::getStrength(){ //getter for province's strength (returns int)
     return strength;
 }
 
+int Province::getValue()
+{
+    return economicVal;
+}
+
 int Province::getIncome(){ //getter for province's income(returns int)
     return income;
 }
@@ -94,7 +98,13 @@ Terrain Province::getTerrain(){ //getter for province terrain (returns Terrain)
 
 void Province::setTerrain(Terrain newTerrain){ //setter for province terrain
     terrain = newTerrain;
-    setCoastal(terrain==Terrain::Coast);
+    strength = terrainToStrength(newTerrain);
+    economicVal = terrainToValue(newTerrain);
+    if(terrain==Terrain::Coast || terrain==Terrain::Island){
+        setCoastal(true);
+    } else {
+        setCoastal(false);
+    }
 }
 
 float Province::getHeight(){

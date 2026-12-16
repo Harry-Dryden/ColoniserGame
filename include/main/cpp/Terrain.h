@@ -48,9 +48,9 @@ inline char terrainToSymbol(Terrain terrain){
 }
 
 inline int terrainToStrength(Terrain terrain){
-    char strength;
+    int strength=0;
     switch(terrain){
-        case Terrain::Sea:          strength = 0; break;
+        case Terrain::Sea:          strength = 999; break;
         case Terrain::Coast:        strength = 40; break;
         case Terrain::Island:       strength = 60; break;
         case Terrain::Grassland:    strength = 60; break;
@@ -65,7 +65,7 @@ inline int terrainToStrength(Terrain terrain){
 }
 
 inline int terrainToValue(Terrain terrain){
-    char value;
+    int value=0;
     switch(terrain){
         case Terrain::Sea:          value = 0; break;
         case Terrain::Coast:        value = 1; break;

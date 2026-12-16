@@ -1,6 +1,6 @@
 // Config.h
-#ifndef GAME_H
-#define GAME_H
+#ifndef CONFIG_H
+#define CONFIG_H
 
 #include <vector>
 
@@ -22,6 +22,12 @@ namespace Config {
     //MAP GENERATION
     constexpr int SEA_BIAS_STRENGTH = 25;
     extern const std::vector<std::pair<int,int>> DIRECTIONS;
+    constexpr int COMPANIES = 4;
+    constexpr int MAP_HEIGHT = 160;
+    constexpr int MAP_WIDTH = 240;
+    constexpr int MIN_COMPANY_GAP = 5;
+    constexpr int MIN_X_GAP = 4;
+    constexpr int TILE_SIZE = 30;
 }
 
 #endif

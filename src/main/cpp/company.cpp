@@ -5,9 +5,11 @@
 
 using namespace std;
 
-Company::Company(string nm, char nmc) //constructor for the company, gives starting money, workforce and population, takes in a string for the company's name
-    : name(nm), nameChar(nmc),
-    money(Config::STARTING_MONEY), workforce(Config::STARTING_WORKFORCE), income(0), population(Config::STARTING_POPULATION), ships(1) {}
+Company::Company(string nm, char nmc, Province* startProv) //constructor for the company, gives starting money, workforce and population, takes in a string for the company's name
+    : name(nm), nameChar(nmc), startingProvince(startProv),
+    money(Config::STARTING_MONEY), workforce(Config::STARTING_WORKFORCE), income(0), population(Config::STARTING_POPULATION), ships(1) {
+        companyAgents.push_back(std::make_unique<Agent>(AgentTypes::Explorer, this, startProv)); //decide starting location and move agent there after creation
+    }
 
 void Company::displayStatus() { //displays the current status of the company
     cout<<"Company: " << name
@@ -47,6 +49,26 @@ std::vector<Province*> Company::getNeighbourProvinces(){
     return neighbourProvinces;
 }
 
+std::vector<Province *> Company::getDiscoveredProvinces()
+{
+    return discoveredProvinces;
+}
+
+void Company::discoverProvince(Province *province)
+{
+    discoveredProvinces.push_back(province);
+}
+
+void Company::addAgent(AgentTypes type, Province* location)
+{
+    companyAgents.push_back(std::make_unique<Agent>(type, this, location));
+}
+
+std::vector<std::unique_ptr<Agent>>& Company::getAgents()
+{
+    return companyAgents;
+}
+
 void Company::attemptColonise(Province &p, std::vector<std::vector<std::unique_ptr<Province>>>& provinces){ //attempts to colonise a specific province using company money and workforce
     cout << "Attempting to colonise " << p.getName() << "...\n";
     if(this->canAffordColonisation(p)==false){
@@ -54,6 +76,22 @@ void Company::attemptColonise(Province &p, std::vector<std::vector<std::unique_p
     }
     this->applyColonisation(p);
     this->expandColonisableFrontier(p, provinces);
+}
+
+void Company::seeAgents()
+{
+    for(int a=0; a<companyAgents.size(); a++){
+        Agent* agent = companyAgents[a].get();
+    }
+}
+
+void Company::moveAgent(int companyAgent, Province* targetProvince, std::vector<std::vector<std::unique_ptr<Province>>>& provinces)
+{
+    Agent* agent = companyAgents[companyAgent].get();
+    std::vector<Province*> visitedProvinces = agent->moveAgent(targetProvince, provinces);
+    for(int p=0; p<visitedProvinces.size(); p++){
+        discoverProvince(visitedProvinces[p]);
+    }
 }
 
 bool Company::canAffordColonisation(Province &p){

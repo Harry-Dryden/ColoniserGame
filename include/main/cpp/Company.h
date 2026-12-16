@@ -9,6 +9,7 @@
 #include <string>
 #include <memory>
 #include <algorithm>
+#include "Agent.h"
 #include "Province.h"
 
 class Company {
@@ -20,8 +21,14 @@ class Company {
     int workforce;
     int income;
     int ships;
+
+    //company starting pos, used when spawning things in
+    Province* startingProvince;
+
     std::vector<Province*> ownedProvinces;
     std::vector<Province*> neighbourProvinces;
+    std::vector<Province*> discoveredProvinces;
+    std::vector<std::unique_ptr<Agent>> companyAgents;
 
     bool canAffordColonisation(Province &p);
 
@@ -32,7 +39,7 @@ class Company {
     void expandColonisableFrontier(Province &p, std::vector<std::vector<std::unique_ptr<Province>>>& provinces);
 
     public:
-    Company(std::string nm, char nmc);
+    Company(std::string nm, char nmc, Province* startProv);
 
     void displayStatus();
 
@@ -50,7 +57,19 @@ class Company {
 
     std::vector<Province*> getNeighbourProvinces();
 
+    std::vector<Province*> getDiscoveredProvinces();
+
+    void discoverProvince(Province* province);
+
+    void addAgent(AgentTypes type, Province* location);
+
+    std::vector<std::unique_ptr<Agent>>& getAgents();
+
     void attemptColonise(Province &p, std::vector<std::vector<std::unique_ptr<Province>>>& provinces);
+
+    void seeAgents();
+
+    void moveAgent(int companyAgent, Province* targetProvince, std::vector<std::vector<std::unique_ptr<Province>>>& provinces);
 
     void updateIncome(int newIncome);
 

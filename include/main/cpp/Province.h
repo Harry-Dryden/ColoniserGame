@@ -61,6 +61,8 @@ class Province {
 
     int getStrength();
 
+    int getValue();
+
     int getIncome();
 
     int getPopulation();

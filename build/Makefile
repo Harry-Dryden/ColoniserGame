@@ -256,6 +256,30 @@ src/main/cpp/AIController.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\CGame.dir\build.make CMakeFiles/CGame.dir/src/main/cpp/AIController.cpp.s
 .PHONY : src/main/cpp/AIController.cpp.s
 
+src/main/cpp/Agent.obj: src/main/cpp/Agent.cpp.obj
+.PHONY : src/main/cpp/Agent.obj
+
+# target to build an object file
+src/main/cpp/Agent.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\CGame.dir\build.make CMakeFiles/CGame.dir/src/main/cpp/Agent.cpp.obj
+.PHONY : src/main/cpp/Agent.cpp.obj
+
+src/main/cpp/Agent.i: src/main/cpp/Agent.cpp.i
+.PHONY : src/main/cpp/Agent.i
+
+# target to preprocess a source file
+src/main/cpp/Agent.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\CGame.dir\build.make CMakeFiles/CGame.dir/src/main/cpp/Agent.cpp.i
+.PHONY : src/main/cpp/Agent.cpp.i
+
+src/main/cpp/Agent.s: src/main/cpp/Agent.cpp.s
+.PHONY : src/main/cpp/Agent.s
+
+# target to generate assembly for a file
+src/main/cpp/Agent.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\CGame.dir\build.make CMakeFiles/CGame.dir/src/main/cpp/Agent.cpp.s
+.PHONY : src/main/cpp/Agent.cpp.s
+
 src/main/cpp/Company.obj: src/main/cpp/Company.cpp.obj
 .PHONY : src/main/cpp/Company.obj
 
@@ -303,6 +327,30 @@ src/main/cpp/Config.s: src/main/cpp/Config.cpp.s
 src/main/cpp/Config.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\CGame.dir\build.make CMakeFiles/CGame.dir/src/main/cpp/Config.cpp.s
 .PHONY : src/main/cpp/Config.cpp.s
+
+src/main/cpp/Explorer.obj: src/main/cpp/Explorer.cpp.obj
+.PHONY : src/main/cpp/Explorer.obj
+
+# target to build an object file
+src/main/cpp/Explorer.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\CGame.dir\build.make CMakeFiles/CGame.dir/src/main/cpp/Explorer.cpp.obj
+.PHONY : src/main/cpp/Explorer.cpp.obj
+
+src/main/cpp/Explorer.i: src/main/cpp/Explorer.cpp.i
+.PHONY : src/main/cpp/Explorer.i
+
+# target to preprocess a source file
+src/main/cpp/Explorer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\CGame.dir\build.make CMakeFiles/CGame.dir/src/main/cpp/Explorer.cpp.i
+.PHONY : src/main/cpp/Explorer.cpp.i
+
+src/main/cpp/Explorer.s: src/main/cpp/Explorer.cpp.s
+.PHONY : src/main/cpp/Explorer.s
+
+# target to generate assembly for a file
+src/main/cpp/Explorer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\CGame.dir\build.make CMakeFiles/CGame.dir/src/main/cpp/Explorer.cpp.s
+.PHONY : src/main/cpp/Explorer.cpp.s
 
 src/main/cpp/Game.obj: src/main/cpp/Game.cpp.obj
 .PHONY : src/main/cpp/Game.obj
@@ -541,12 +589,18 @@ help:
 	@echo ... src/main/cpp/AIController.obj
 	@echo ... src/main/cpp/AIController.i
 	@echo ... src/main/cpp/AIController.s
+	@echo ... src/main/cpp/Agent.obj
+	@echo ... src/main/cpp/Agent.i
+	@echo ... src/main/cpp/Agent.s
 	@echo ... src/main/cpp/Company.obj
 	@echo ... src/main/cpp/Company.i
 	@echo ... src/main/cpp/Company.s
 	@echo ... src/main/cpp/Config.obj
 	@echo ... src/main/cpp/Config.i
 	@echo ... src/main/cpp/Config.s
+	@echo ... src/main/cpp/Explorer.obj
+	@echo ... src/main/cpp/Explorer.i
+	@echo ... src/main/cpp/Explorer.s
 	@echo ... src/main/cpp/Game.obj
 	@echo ... src/main/cpp/Game.i
 	@echo ... src/main/cpp/Game.s

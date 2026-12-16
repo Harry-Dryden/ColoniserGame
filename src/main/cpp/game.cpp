@@ -1,4 +1,5 @@
 #include "Game.h"
+#include "Config.h"
 #include <iostream>
 
 using namespace std;
@@ -7,15 +8,29 @@ Game::Game(string playerName){ //Game constructor, taking in the player's compan
     char playerNameChar = playerName[0];
     turn=1;
     state = MENU;
-    provinces = std::move(MapGenerator::generate(160, 160)); //generate the 2D vector of provinces
-    companies.push_back(std::make_unique<Company>(playerName, playerNameChar)); //add the player's company to companies
-    playerCompany = companies[0].get(); //set the player company as a special var for readability
-    companies.push_back(std::make_unique<Company>("Castillian Charter Co.", 'C')); //add AI Companies
-    aiControllers.push_back(std::make_unique<AIController>(companies.back().get())); //make the new company an AI controller, add it to the list of AI controllers
-    companies.push_back(std::make_unique<Company>("Nouvelle France Trading Co.", 'F'));
-    aiControllers.push_back(std::make_unique<AIController>(companies.back().get()));
-    companies.push_back(std::make_unique<Company>("Portuguese Expedition Co.", 'P'));
-    aiControllers.push_back(std::make_unique<AIController>(companies.back().get()));
+    int companyCount = Config::COMPANIES; int mapHeight = Config::MAP_HEIGHT; int mapWidth = Config::MAP_WIDTH;
+    int minimumCompanyGap = Config::MIN_COMPANY_GAP; int startingXPosGap = Config::MIN_X_GAP;
+    provinces = std::move(MapGenerator::generate(mapWidth, mapHeight)); //generate the 2D vector of provinces
+    //TO DO: MOVE ASK PLAYER NAME TO HERE
+    std::vector<std::pair<int,int>> companyStartPositions = setCompanyStartPositions(mapHeight, minimumCompanyGap, startingXPosGap, companyCount);    
+
+    std::vector<std::pair<std::string, char>> companyNames;
+    companyNames.push_back({playerName, playerNameChar});
+    companyNames.push_back({"Castillian Charter Co.", 'C'});
+    companyNames.push_back({"Nouvelle France Trading Co.", 'F'});
+    companyNames.push_back({"Portuguese Expedition Co.", 'P'});    
+
+    for(int c =0; c<companyCount; c++){
+        int xPos = companyStartPositions[c].first;
+        int yPos = companyStartPositions[c].second;
+        Province* companyStartProvince = provinces[yPos][xPos].get();
+        companies.push_back(std::make_unique<Company>(companyNames[c].first, companyNames[c].second, companyStartProvince));
+        if(c==0){//TO DO: Change this to if c==player when other players are added
+            playerCompany = companies[c].get(); //set the player company as a special variable
+        } else {
+            aiControllers.push_back(std::make_unique<AIController>(companies.back().get()));
+        }
+    }
 }
 
 void Game::initGame(){
@@ -77,6 +92,28 @@ bool Game::run(){
     EndDrawing();
     return true;
 }
+
+std::vector<std::pair<int,int>> Game::setCompanyStartPositions(int mapHeight, int minGap, int xGap, int compCount){
+    std::vector<std::pair<int,int>> compStartPos;
+    while (compStartPos.size()<compCount)
+    {
+        int randomY = rand() % mapHeight;
+        int randomX = rand() % xGap;
+        bool tooClose = false;
+        //CHECK that this randY isn't too close to another company
+        for (int otherCompPos = 0; otherCompPos < compStartPos.size(); ++otherCompPos){
+            if (std::abs(randomY - compStartPos[otherCompPos].second) < minGap) {
+                tooClose = true;
+                break;
+            }
+        }
+        if(!tooClose){
+            compStartPos.push_back({randomX, randomY});
+        }
+    }
+    return compStartPos; 
+}
+
 
 void Game::displayTurn(){
     std::string name = playerCompany->getName().c_str();

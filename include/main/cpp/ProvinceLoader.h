@@ -1,6 +1,7 @@
-//Created by Harry on 25/08/25
-//A clean space for loading provinces
-//Hard coded (written in C++) at first - develop to load from .JSON later
+/**
+Created by Harry on 25/08/25
+A clean space for loading provinces
+Hard coded (written in C++) at first - develop to load from .JSON later
 
 #ifndef PROVINCELOADER_H
 #define PROVINCELOADER_H
@@ -15,3 +16,4 @@ class ProvinceLoader{
 };
 
 #endif
+*/
