@@ -9,6 +9,7 @@
 #include <string>
 #include <memory>
 #include <algorithm>
+#include <unordered_set>
 #include "Agent.h"
 #include "Province.h"
 
@@ -26,8 +27,8 @@ class Company {
     Province* startingProvince;
 
     std::vector<Province*> ownedProvinces;
-    std::vector<Province*> neighbourProvinces;
-    std::vector<Province*> discoveredProvinces;
+    std::unordered_set<Province*> neighbourProvinces;
+    std::unordered_set<Province*> discoveredProvinces;
     std::vector<std::unique_ptr<Agent>> companyAgents;
 
     bool canAffordColonisation(Province &p);
@@ -39,7 +40,7 @@ class Company {
     void expandColonisableFrontier(Province &p, std::vector<std::vector<std::unique_ptr<Province>>>& provinces);
 
     public:
-    Company(std::string nm, char nmc, Province* startProv);
+    Company(std::string nm, char nmc, Province* startProv, std::vector<std::vector<std::unique_ptr<Province>>>& provinces);
 
     void displayStatus();
 
@@ -55,11 +56,15 @@ class Company {
 
     std::vector<Province*> getOwnedProvinces();
 
-    std::vector<Province*> getNeighbourProvinces();
+    std::unordered_set<Province*> getNeighbourProvinces();
 
-    std::vector<Province*> getDiscoveredProvinces();
+    std::unordered_set<Province*> getDiscoveredProvinces();
 
-    void discoverProvince(Province* province);
+    void revealAroundProvince(Province *centreProv, std::vector<std::vector<std::unique_ptr<Province>>>& provinces, int radius);
+
+    bool hasDiscovered(Province* prov);
+
+    bool canCurrentlySee(Province* prov);
 
     void addAgent(AgentTypes type, Province* location);
 
@@ -69,7 +74,7 @@ class Company {
 
     void seeAgents();
 
-    void moveAgent(int companyAgent, Province* targetProvince, std::vector<std::vector<std::unique_ptr<Province>>>& provinces);
+    void moveAgent(Agent* agent, Province* targetProvince, std::vector<std::vector<std::unique_ptr<Province>>>& provinces);
 
     void updateIncome(int newIncome);
 

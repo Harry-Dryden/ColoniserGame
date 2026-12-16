@@ -24,7 +24,7 @@ Game::Game(string playerName){ //Game constructor, taking in the player's compan
         int xPos = companyStartPositions[c].first;
         int yPos = companyStartPositions[c].second;
         Province* companyStartProvince = provinces[yPos][xPos].get();
-        companies.push_back(std::make_unique<Company>(companyNames[c].first, companyNames[c].second, companyStartProvince));
+        companies.push_back(std::make_unique<Company>(companyNames[c].first, companyNames[c].second, companyStartProvince, provinces));
         if(c==0){//TO DO: Change this to if c==player when other players are added
             playerCompany = companies[c].get(); //set the player company as a special variable
         } else {
@@ -57,9 +57,6 @@ bool Game::run(){
                 break;
             case 3:
                 showColonisableProvinces();
-                break;
-            case 4:
-                showAllProvinces();
                 break;
             case 5:
                 showMap();
@@ -121,7 +118,7 @@ void Game::displayTurn(){
     std::string pop = std::to_string(playerCompany->getPop());
     std::string turnStatus = "Country: " + name + " === Turn: " + std::to_string(turn) + " === Money: " + money + " === Population: " + pop;
     DrawText(turnStatus.c_str(), 40, 20, 20, BLACK);
-    }
+}
 
 int Game::displayOptionMenu(){ //displays the game menu
     struct MenuOption {
@@ -165,7 +162,6 @@ int Game::displayOptionMenu(){ //displays the game menu
 }
 
 void Game::showColonisableProvinces(){ //shows the provinces which are currently colonisable for the player
-    cout << "Colonisable provinces:\n";
     if(playerCompany->getShips()>0){
         for (int provY = 0; provY < provinces.size(); ++provY){
             for (int provX = 0; provX < provinces[provY].size(); ++provX){
@@ -176,22 +172,8 @@ void Game::showColonisableProvinces(){ //shows the provinces which are currently
             }
         }
     } else {
-        std::vector<Province*> neighbourProvs = playerCompany->getNeighbourProvinces();
+        std::unordered_set<Province*> neighbourProvs = playerCompany->getNeighbourProvinces();
         for (int prov = 0; prov < neighbourProvs.size(); ++prov){
-            if(!neighbourProvs[prov]->isColonised()){
-                cout << prov << ". ";
-                neighbourProvs[prov]->displayInfo();
-            }
-        }
-    }
-}
-
-void Game::showAllProvinces(){ //shows all provinces (REALLY LONG LIST - NOT OVERLY USEFUL)
-    cout << "All provinces:\n";
-    for (int provY = 0; provY < provinces.size(); ++provY){
-        for (int provX = 0; provX < provinces[provY].size(); ++provX){
-            cout << provY << " / " << provX << ". ";
-            provinces[provY][provX]->displayInfo();
         }
     }
 }
@@ -207,9 +189,11 @@ void Game::showOurProvinces(){ //shows all of the player company's provinces
 int Game::showMap(){ //shows the game map using symbols for each terrain, and using a company's name where a company owns a province (should be a char instead of the whole string)
     float startX = 0.0f;   // Left margin of the map
     float startY = 80.0f;   // Top margin of the map
-    float tileSize = 16.0f; // Width & height of each province square
+    float tileSize = Config::TILE_SIZE;
     
     float scrollSpeed = 400.0f * GetFrameTime();
+
+    handleMapSelection(startX, startY);
 
     if (IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
         Vector2 delta = GetMouseDelta();
@@ -229,8 +213,26 @@ int Game::showMap(){ //shows the game map using symbols for each terrain, and us
                 tileSize,
                 tileSize
             };
+
+            //Unexplored province
+            if (!playerCompany->hasDiscovered(prov)) {
+                DrawRectangleRec(provTile, Color{ 20, 24, 32, 255 });
+                continue;
+            }
+
+            //Discovered province
             Color tileColour = getTerrainColour(prov->getTerrain());
-            DrawRectangleRec(provTile, tileColour);                        
+            DrawRectangleRec(provTile, tileColour);
+            
+            if (prov->containsRiver()) {
+                DrawRectangle(
+                    static_cast<int>(provTile.x),
+                    static_cast<int>(provTile.y + tileSize * 0.35f),
+                    static_cast<int>(tileSize),
+                    static_cast<int>(tileSize * 0.3f),
+                    BLUE
+                );
+            }
 
             Company* owner = provinces[y][x]->getOwner();
             char displayChar = (owner != nullptr) 
@@ -238,12 +240,26 @@ int Game::showMap(){ //shows the game map using symbols for each terrain, and us
                 : terrainToSymbol(prov->getTerrain());
 
             char textStr[2] = { displayChar, '\0' };
-            
-            // Optional: Highlight owned tiles with a thicker colored border
+
             if (owner != nullptr) {
                 DrawRectangleLinesEx(provTile, 1.0f, RED);
             }
-            DrawText(textStr, provTile.x + 2, provTile.y + 2, 14, BLACK);
+            DrawText(textStr, provTile.x + 2, provTile.y + 2, (tileSize-2), BLACK);
+
+            //Out of sight tile - dimmed
+            if (!playerCompany->canCurrentlySee(prov)) {
+                DrawRectangleRec(provTile, Fade(BLACK, 0.45f));
+            }
+        }
+        drawAgents(startX,startY);
+        if (selectedProvince != nullptr) {
+            Rectangle selectedRect = {
+                startX + (selectedProvince->getXPos() * tileSize),
+                startY + (selectedProvince->getYPos() * tileSize),
+                tileSize,
+                tileSize
+            };
+            DrawRectangleLinesEx(selectedRect, 2.0f, YELLOW);
         }
     }
     EndMode2D();
@@ -255,6 +271,93 @@ int Game::showMap(){ //shows the game map using symbols for each terrain, and us
         return 1;
     }
     return 0;
+}
+
+void Game::drawAgents(float startX, float startY)
+{
+    float tileSize = Config::TILE_SIZE;
+    for(auto& company : companies){
+        for(auto& agent : company->getAgents()){
+            Province* agentLocation = agent->getAgentLocation();
+
+            //Hide AI agents
+            if (company.get() != playerCompany && !playerCompany->canCurrentlySee(agentLocation)) {
+                continue;
+            }
+
+            float centerX = startX + (agentLocation->getXPos() * tileSize) + (tileSize * 0.5f);
+            float centerY = startY + (agentLocation->getYPos() * tileSize) + (tileSize * 0.5f);
+            float radius = tileSize * 0.35f;
+
+            //Highlight ring
+            if (agent.get() == selectedAgent) {
+                DrawCircle((int)centerX, (int)centerY, radius + 3.0f, YELLOW);
+            }
+            //Draw the agent
+            Color agentColor = (company.get() == playerCompany) ? GOLD : PURPLE;
+            DrawCircle((int)centerX, (int)centerY, radius, agentColor);
+            DrawCircleLines((int)centerX, (int)centerY, radius, BLACK);
+
+            //Draw agent type initial
+            char agentChar = agent->getTypeStr()[0];
+            char textStr[2] = { agentChar, '\0' };
+            DrawText(textStr, (int)(centerX - 4), (int)(centerY - 6), 14, BLACK);
+        }
+    }
+}
+
+void Game::handleMapSelection(float startX, float startY)
+{
+    float tileSize = Config::TILE_SIZE;
+    if(IsKeyPressed(KEY_BACKSPACE)){
+        selectedAgent = nullptr;
+        selectedProvince = nullptr;
+        return;        
+    }
+    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && GetMouseY() > 70) {
+        Vector2 worldMouse = GetScreenToWorld2D(GetMousePosition(), mapCamera);
+
+        int gridX = static_cast<int>((worldMouse.x - startX) / tileSize);
+        int gridY = static_cast<int>((worldMouse.y - startY) / tileSize);
+
+        if (gridY < 0 || gridY >= provinces.size() || gridX < 0 || gridX >= provinces[gridY].size()) {
+            selectedAgent = nullptr;
+            selectedProvince = nullptr;
+            return;
+        }
+
+        Province* clickedProv = provinces[gridY][gridX].get();
+
+        //if the company hasnt discovered this province and we don't have an agent selected
+        if (!playerCompany->hasDiscovered(clickedProv) && selectedAgent==nullptr) {
+            return;
+        }
+
+        Agent* clickedAgent = handleAgentSelection(clickedProv);
+
+        if (clickedAgent != nullptr) {
+            selectedAgent = clickedAgent;
+            selectedProvince = clickedProv;
+            return;
+        }
+        if(selectedAgent!=nullptr && clickedProv!=selectedAgent->getAgentLocation()){
+            playerCompany->moveAgent(selectedAgent, clickedProv, provinces);
+        }
+        selectedAgent = nullptr;
+        selectedProvince = clickedProv;
+    }
+}
+
+Agent* Game::handleAgentSelection(Province* clickedProv)
+{
+    Agent* clickedAgent = nullptr;
+    for (const auto& agent : playerCompany->getAgents()) {
+        if (agent->getAgentLocation() == clickedProv) {
+            clickedAgent = agent.get();
+            break;
+        }
+    }
+    return clickedAgent;        
 }
 
 Color Game::getTerrainColour(Terrain t) {

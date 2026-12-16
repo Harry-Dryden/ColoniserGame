@@ -27,7 +27,7 @@ namespace Config {
     constexpr int MAP_WIDTH = 240;
     constexpr int MIN_COMPANY_GAP = 5;
     constexpr int MIN_X_GAP = 4;
-    constexpr int TILE_SIZE = 30;
+    constexpr float TILE_SIZE = 20.0f;
 }
 
 #endif

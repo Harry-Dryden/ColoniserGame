@@ -34,13 +34,10 @@ Province* AIController::findAvailableColonisationProvinces(std::vector<std::vect
         }
     } 
     if (validTargets.empty()) {
-        std::vector<Province*> neighbours = company->getNeighbourProvinces();
-        if (!neighbours.empty()) {
-            for(int i =0;i<neighbours.size();i++){
-                Province* prov = neighbours[i];
-                if (prov->getOwner() == nullptr) {
-                    validTargets.push_back(prov);                
-                }
+        const std::unordered_set<Province*>& neighbours = company->getNeighbourProvinces();
+        for (Province* prov : neighbours) {
+            if (prov != nullptr && prov->getOwner() == nullptr) {
+                validTargets.push_back(prov);
             }
         }
     }

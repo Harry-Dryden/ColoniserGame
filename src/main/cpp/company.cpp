@@ -5,9 +5,10 @@
 
 using namespace std;
 
-Company::Company(string nm, char nmc, Province* startProv) //constructor for the company, gives starting money, workforce and population, takes in a string for the company's name
+Company::Company(string nm, char nmc, Province* startProv, std::vector<std::vector<std::unique_ptr<Province>>>& provinces) //constructor for the company, gives starting money, workforce and population, takes in a string for the company's name
     : name(nm), nameChar(nmc), startingProvince(startProv),
     money(Config::STARTING_MONEY), workforce(Config::STARTING_WORKFORCE), income(0), population(Config::STARTING_POPULATION), ships(1) {
+        revealAroundProvince(startingProvince, provinces, 3);
         companyAgents.push_back(std::make_unique<Agent>(AgentTypes::Explorer, this, startProv)); //decide starting location and move agent there after creation
     }
 
@@ -45,18 +46,61 @@ std::vector<Province*> Company::getOwnedProvinces(){ //getter for the company's 
     return ownedProvinces;
 }
 
-std::vector<Province*> Company::getNeighbourProvinces(){
+std::unordered_set<Province*> Company::getNeighbourProvinces(){
     return neighbourProvinces;
 }
 
-std::vector<Province *> Company::getDiscoveredProvinces()
+std::unordered_set<Province*> Company::getDiscoveredProvinces()
 {
     return discoveredProvinces;
 }
 
-void Company::discoverProvince(Province *province)
+void Company::revealAroundProvince(Province *centreProv, std::vector<std::vector<std::unique_ptr<Province>>>& provinces, int radius)
 {
-    discoveredProvinces.push_back(province);
+    if (centreProv == nullptr) return;
+
+    int centreProvX = centreProv->getXPos();
+    int centreProvY = centreProv->getYPos();
+
+    for (int offsetY = -radius; offsetY <= radius; ++offsetY) {
+        for (int offsetX = -radius; offsetX <= radius; ++offsetX) {
+            if (std::abs(offsetX) + std::abs(offsetY) <= radius) {
+                int targetY = centreProvY + offsetY;
+                int targetX = centreProvX + offsetX;
+
+                if (targetY >= 0 && targetY < provinces.size() && targetX >= 0 && targetX < provinces[targetY].size()) {
+                    discoveredProvinces.insert(provinces[targetY][targetX].get());
+                }
+            }
+        }
+    }
+}
+
+bool Company::hasDiscovered(Province *prov)
+{
+    return discoveredProvinces.find(prov) != discoveredProvinces.end();
+}
+
+bool Company::canCurrentlySee(Province *prov)
+{
+    if (prov == nullptr) return false;
+    int provX = prov->getXPos();
+    int provY = prov->getYPos();
+
+    for (const auto& agent : companyAgents) {
+        Province* agentLocation = agent->getAgentLocation();
+        if (agentLocation != nullptr && (std::abs(agentLocation->getXPos() - provX) + std::abs(agentLocation->getYPos() - provY) <= 2)) {
+            return true;
+        }
+    }
+
+    for (Province* owned : ownedProvinces) {
+        if (std::abs(owned->getXPos() - provX) + std::abs(owned->getYPos() - provY) <= 1) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 void Company::addAgent(AgentTypes type, Province* location)
@@ -85,12 +129,11 @@ void Company::seeAgents()
     }
 }
 
-void Company::moveAgent(int companyAgent, Province* targetProvince, std::vector<std::vector<std::unique_ptr<Province>>>& provinces)
+void Company::moveAgent(Agent* agent, Province* targetProvince, std::vector<std::vector<std::unique_ptr<Province>>>& provinces)
 {
-    Agent* agent = companyAgents[companyAgent].get();
     std::vector<Province*> visitedProvinces = agent->moveAgent(targetProvince, provinces);
     for(int p=0; p<visitedProvinces.size(); p++){
-        discoverProvince(visitedProvinces[p]);
+        revealAroundProvince(visitedProvinces[p], provinces, 2);
     }
 }
 
@@ -149,15 +192,15 @@ void Company::applyColonisation(Province &p){
 void Company::expandColonisableFrontier(Province &p, std::vector<std::vector<std::unique_ptr<Province>>>& provinces){
     for(int d = 0; d<Config::DIRECTIONS.size(); d++){ //for the directions
         std::pair<int,int> currDirection = Config::DIRECTIONS.at(d); //the current direction being looked at
-        int ny = currDirection.second + p.getYPos();
-        int nx = currDirection.first + p.getXPos();
-        if(ny>=0 && ny<provinces.size() && nx>=0 && nx<provinces[ny].size()){
-            Province &neighbour = *provinces[ny][nx];
+        int targetY = currDirection.second + p.getYPos();
+        int targetX = currDirection.first + p.getXPos();
+        if(targetY>=0 && targetY<provinces.size() && targetX>=0 && targetX<provinces[targetY].size()){
+            Province &neighbour = *provinces[targetY][targetX];
             if(!neighbour.isColonised()){
                 if(neighbour.getTerrain()!=Terrain::Sea){
                     cout<< neighbour.getName() << " is colonisable!\n";
                     if (std::find(neighbourProvinces.begin(), neighbourProvinces.end(), &neighbour) == neighbourProvinces.end()){
-                        neighbourProvinces.push_back(&neighbour);
+                        neighbourProvinces.insert(&neighbour);
                     }
                 } else {
                     cout<< "Even our best sailors cannot colonise the sea. \n";
@@ -183,6 +226,9 @@ void Company::endTurnUpdate(){ //ends the turn for the company, going through it
         province->updateIncome();
         income += province->getIncome();
         population += province->getPopulation();
+    }
+    for(auto& agent : companyAgents){
+        agent->endAgentTurn();
     }
     workforce += static_cast<int>(population * Config::WORKFORCE_GROWTH_FACTOR);
     money += income;

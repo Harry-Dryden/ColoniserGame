@@ -33,6 +33,8 @@ class Game {
     
     GameState state;
     Camera2D mapCamera = { 0 };
+    Province* selectedProvince = nullptr;
+    Agent* selectedAgent = nullptr;
 
     public:
     Game(std::string playerName);
@@ -41,7 +43,7 @@ class Game {
 
     bool run();
 
-    std::vector<std::pair<int,int>> setCompanyStartPositions(int mapHeight, int minGap, int xGap, int compCount);
+    std::vector<std::pair<int,int>> setCompanyStartPositions(int mapHeight, int minGap, int xGap, int compCount); //TO DO: these are all configs - remove params
 
     void displayTurn();
 
@@ -49,11 +51,15 @@ class Game {
 
     void showColonisableProvinces();
 
-    void showAllProvinces();
-
     void showOurProvinces();
 
     int showMap();
+
+    void drawAgents(float startX, float startY);
+
+    void handleMapSelection(float startX, float startY);
+
+    Agent* handleAgentSelection(Province* clickedProv);
 
     Color getTerrainColour(Terrain t);
 
