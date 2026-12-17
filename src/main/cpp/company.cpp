@@ -162,19 +162,25 @@ bool Company::canAffordColonisation(Province &p){
 }
 
 bool Company::provinceEligibilityCheck(Province &p){
-    if (ships>0){
-        if (p.isCoastal()){
-            return true;
-        } else {         
-            cout << "Despite our best efforts, this province isn't colonisable by sea.\n";
+    auto searchDiscoveredProv = std::find(discoveredProvinces.begin(), discoveredProvinces.end(), &p);
+    if (searchDiscoveredProv != discoveredProvinces.end()) {
+        if (ships>0){
+            if (p.isCoastal()){
+                return true;
+            } else {         
+                cout << "Despite our best efforts, this province isn't colonisable by sea.\n";
+            }
         }
-    }
-    auto searchProv = std::find(neighbourProvinces.begin(), neighbourProvinces.end(), &p);
-    if (searchProv != neighbourProvinces.end()) {
-        return true; // p is in neighbourProvinces
+        auto searchProv = std::find(neighbourProvinces.begin(), neighbourProvinces.end(), &p);
+        if (searchProv != neighbourProvinces.end()) {
+            return true; // p is in neighbourProvinces
+        } else {
+            cout << "This province is not adjacent to our territory.\n";
+            return false;    
+        }
     } else {
-        cout << "This province is not adjacent to our territory.\n";
-        return false;    
+        cout << "We have not yet discovered this place. \n";
+        return false;           
     }
 }
 

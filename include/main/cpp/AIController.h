@@ -7,13 +7,15 @@
 
 class AIController{
     private:
-    Company* company; //The company controlled
+    Company* aiCompany; //The company controlled
 
-    Province* findAvailableColonisationProvinces(std::vector<std::vector<std::unique_ptr<Province>>>& provinces); //helper function to pick a province
+    Province* findAvailableColonisationProvinces(const std::unordered_set<Province*>& discoveredProvinces); //helper function to pick a province
     Province* chooseBestProvince(std::vector<Province*> validTargets);
     bool shouldColonise(Province* p); //helper function to decide if the province should be colonised
 
-    void moveAgent(Province*, Agent*);
+    void moveAgents(std::vector<std::vector<std::unique_ptr<Province>>>& provinces);
+
+    Province* findExplorationTarget(Agent* agent, std::vector<std::vector<std::unique_ptr<Province>>>& provinces);
 
     public:
     AIController(Company* c); //constructor for the AI controller

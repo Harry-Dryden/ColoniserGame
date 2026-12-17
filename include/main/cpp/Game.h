@@ -36,6 +36,8 @@ class Game {
     Province* selectedProvince = nullptr;
     Agent* selectedAgent = nullptr;
 
+    bool debugMapReveal = false; //debug option for checking on AI
+
     public:
     Game(std::string playerName);
 

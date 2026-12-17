@@ -193,13 +193,37 @@ int Game::showMap(){ //shows the game map using symbols for each terrain, and us
     
     float scrollSpeed = 400.0f * GetFrameTime();
 
+    float wheel = GetMouseWheelMove();
+
     handleMapSelection(startX, startY);
+
+    if (wheel != 0.0f) {
+        // 1. Get the world point under the mouse BEFORE zooming
+        Vector2 mouseWorldPos = GetScreenToWorld2D(GetMousePosition(), mapCamera);
+
+        // 2. Set the camera offset to the mouse screen position and update target
+        mapCamera.offset = GetMousePosition();
+        mapCamera.target = mouseWorldPos;
+
+        // 3. Apply zoom step and clamp so you can't zoom infinitely in or out
+        float zoomIncrement = 0.15f;
+        mapCamera.zoom += wheel * zoomIncrement;
+        mapCamera.zoom = std::clamp(mapCamera.zoom, 0.35f, 3.0f);
+    }    
+
+    if (IsMouseButtonPressed(MOUSE_BUTTON_MIDDLE)) {
+        mapCamera.zoom = 1.0f;
+        mapCamera.offset = Vector2{ 0.0f, 0.0f };
+        mapCamera.target = Vector2{ 0.0f, 0.0f };
+    }    
 
     if (IsMouseButtonDown(MOUSE_BUTTON_RIGHT)) {
         Vector2 delta = GetMouseDelta();
         mapCamera.target.x -= delta.x / mapCamera.zoom;
         mapCamera.target.y -= delta.y / mapCamera.zoom;
     }
+
+    debugMapReveal = IsKeyDown(KEY_R);
 
     BeginMode2D(mapCamera);
 
@@ -215,7 +239,7 @@ int Game::showMap(){ //shows the game map using symbols for each terrain, and us
             };
 
             //Unexplored province
-            if (!playerCompany->hasDiscovered(prov)) {
+            if (!debugMapReveal && !playerCompany->hasDiscovered(prov)) {
                 DrawRectangleRec(provTile, Color{ 20, 24, 32, 255 });
                 continue;
             }
@@ -247,7 +271,7 @@ int Game::showMap(){ //shows the game map using symbols for each terrain, and us
             DrawText(textStr, provTile.x + 2, provTile.y + 2, (tileSize-2), BLACK);
 
             //Out of sight tile - dimmed
-            if (!playerCompany->canCurrentlySee(prov)) {
+            if (!debugMapReveal && !playerCompany->canCurrentlySee(prov)) {
                 DrawRectangleRec(provTile, Fade(BLACK, 0.45f));
             }
         }
@@ -266,7 +290,11 @@ int Game::showMap(){ //shows the game map using symbols for each terrain, and us
 
     DrawRectangle(0, 0, GetScreenWidth(), 70, RAYWHITE);
     DrawText("Here is the map my Lord! Press Enter to return to the menu!", 40, 40, 20, BLACK);
-    
+
+    if (IsKeyPressed(KEY_SPACE)){
+        turnUpdate();
+    }    
+
     if (IsKeyPressed(KEY_ENTER)){
         return 1;
     }
@@ -281,7 +309,7 @@ void Game::drawAgents(float startX, float startY)
             Province* agentLocation = agent->getAgentLocation();
 
             //Hide AI agents
-            if (company.get() != playerCompany && !playerCompany->canCurrentlySee(agentLocation)) {
+            if (!debugMapReveal && company.get() != playerCompany && !playerCompany->canCurrentlySee(agentLocation)) {
                 continue;
             }
 
@@ -329,7 +357,7 @@ void Game::handleMapSelection(float startX, float startY)
         Province* clickedProv = provinces[gridY][gridX].get();
 
         //if the company hasnt discovered this province and we don't have an agent selected
-        if (!playerCompany->hasDiscovered(clickedProv) && selectedAgent==nullptr) {
+        if (!debugMapReveal && !playerCompany->hasDiscovered(clickedProv) && selectedAgent==nullptr) {
             return;
         }
 
@@ -397,10 +425,9 @@ void Game::handleColonisation(){ //handles colonisation input
 }
 
 void Game::turnUpdate(){ //ends the game turn, updates all the companies
-    cout<< "Ending turn...\n";
     playerCompany->endTurnUpdate();
-    for (auto& company : aiControllers){
-        company->takeTurn(provinces);
+    for (auto& aiCompany : aiControllers){
+        aiCompany->takeTurn(provinces);
     }
     turn++;
 }
