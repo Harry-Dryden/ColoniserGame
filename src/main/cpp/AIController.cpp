@@ -29,8 +29,9 @@ Province* AIController::findAvailableColonisationProvinces(const std::unordered_
             }
         }
     }
-    //Else, fall back on looking for neighbouring provinces
-    if (validTargets.empty()) {
+    //look for neighbouring provinces
+    const auto& owned = aiCompany->getOwnedProvinces();
+    if (!owned.empty()) {
         const std::unordered_set<Province*>& neighbours = aiCompany->getNeighbourProvinces();
         for (Province* prov : neighbours) {
             if (prov != nullptr && prov->getOwner() == nullptr) {
@@ -47,19 +48,13 @@ Province* AIController::findAvailableColonisationProvinces(const std::unordered_
     return bestAvailableProvince;
 }
 
-Province* AIController::chooseBestProvince(std::vector<Province*> validTargets){
+Province* AIController::chooseBestProvince(const std::vector<Province*>& validTargets){
     Province* bestTarget = nullptr;
-    int bestScore = -99;
+    int bestScore = -999999;
 
     for (Province* prov : validTargets) {
         // Prefer high-value, low-resistance provinces (especially with rivers!)
-        int score = (prov->getValue() * 3) - prov->getStrength();
-        score += (aiCompany->getMoney()/2); //TO DO: MOVE THIS TO SHOULD COLONISE
-        score += (aiCompany->getPop()/2);
-        if (prov->containsRiver()) score += 10;
-        
-        score += rand() % 6; // Small random jitter so AIs still feel unpredictable
-
+        int score = scoreProvince(prov);
         if (score > bestScore) {
             bestScore = score;
             bestTarget = prov;
@@ -68,7 +63,72 @@ Province* AIController::chooseBestProvince(std::vector<Province*> validTargets){
     return bestTarget;
 }
 
-bool AIController::shouldColonise(Province* p){
+int AIController::scoreProvince(Province *prov)
+{
+    if (prov == nullptr) return -999999;
+    
+    const auto& owned = aiCompany->getOwnedProvinces();
+    bool isFirstColony = owned.empty();
+
+    //value and strength of provinces sit in a range between 0 and 100
+    //the scores here can be modified out of that range but use that as a baseline
+    //economic score
+    int economicScore = prov->getValue();
+    if (prov->containsRiver()){
+        economicScore+=25; //rivers are better
+    }
+    if (isFirstColony && prov->isCoastal()){
+        economicScore+=50; //preferable to have the first province be coastal (maybe for some people it isn't?)
+    }
+
+    //ease of colonisation
+    int goldCost = prov->getStrength() + Config::BASE_INVESTMENT;
+    int manpowerCost = prov->getStrength() / Config::MANPOWER_FACTOR;
+    //if we can't afford the costs, penalise the score heavily
+    if (aiCompany->getMoney() < goldCost || aiCompany->getWorkforce() < manpowerCost) {
+        return -50000;
+    }
+    //the province gets a higher score if it costs less of our gold and workforce
+    float goldRatio = 1.0f - (static_cast<float>(goldCost) / static_cast<float>(aiCompany->getMoney()));
+    float workforceRatio = 1.0f - (static_cast<float>(manpowerCost) / static_cast<float>(aiCompany->getWorkforce()));
+    int affordabilityScore = static_cast<int>(((goldRatio + workforceRatio) * 0.5f) * 100.0f);    
+    
+    //adjacency to our provinces
+    int ownedNeighbors = 0;
+    for (Province* myProv : owned) {
+        int dist = std::abs(myProv->getXPos() - prov->getXPos()) 
+                 + std::abs(myProv->getYPos() - prov->getYPos());
+        if (dist == 1) {
+            ownedNeighbors++;
+        }
+    }
+    int cohesionScore = ownedNeighbors * 25; //goes up to 100 to match the other scores
+
+    //strategic weights (can add different options here later)
+    //a first colony has different priorities than later ones
+    float economyWeight       = isFirstColony ? 0.6f : 1.5f;
+    float affordabilityWeight = isFirstColony ? 1.4f : 0.8f;
+    float cohesionWeight      = isFirstColony ? 0.0f : 1.2f;
+
+    int totalScore = static_cast<int>(
+        (economicScore * economyWeight) +
+        (affordabilityScore * affordabilityWeight) +
+        (cohesionScore * cohesionWeight)
+    );
+
+    //small random jitter
+    totalScore += (rand() % 11);
+
+    return totalScore;
+}
+
+bool AIController::shouldColonise(Province* prov){
+    int goldCost = prov->getStrength() + Config::BASE_INVESTMENT;
+    int manpowerCost = prov->getStrength() / Config::MANPOWER_FACTOR;
+    //if we can't afford the costs, penalise the score heavily
+    if (aiCompany->getMoney() < goldCost || aiCompany->getWorkforce() < manpowerCost) {
+        return false;
+    }
     return true;
 }
 

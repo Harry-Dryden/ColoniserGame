@@ -6,8 +6,8 @@
 using namespace std;
 
 Company::Company(string nm, char nmc, Province* startProv, std::vector<std::vector<std::unique_ptr<Province>>>& provinces) //constructor for the company, gives starting money, workforce and population, takes in a string for the company's name
-    : name(nm), nameChar(nmc), startingProvince(startProv),
-    money(Config::STARTING_MONEY), workforce(Config::STARTING_WORKFORCE), income(0), population(Config::STARTING_POPULATION), ships(1) {
+    : name(nm), nameChar(nmc), startingProvince(startProv), money(Config::STARTING_MONEY), workforce(Config::STARTING_WORKFORCE), 
+    foodSurplus(Config::STARTING_FOOD), foodGain(0), income(0), population(Config::STARTING_POPULATION), ships(1) {
         revealAroundProvince(startingProvince, provinces, 3);
         companyAgents.push_back(std::make_unique<Agent>(AgentTypes::Explorer, this, startProv)); //decide starting location and move agent there after creation
     }
@@ -37,9 +37,29 @@ int Company::getMoney()
     return money;
 }
 
+int Company::getIncome()
+{
+    return income;
+}
+
 int Company::getPop()
 {
     return population;
+}
+
+int Company::getWorkforce()
+{
+    return workforce;
+}
+
+int Company::getFoodSurplus()
+{
+    return foodSurplus;
+}
+
+int Company::getFoodGain()
+{
+    return foodGain;
 }
 
 std::vector<Province*> Company::getOwnedProvinces(){ //getter for the company's owned provinces (returns a vector of Province pointers)
@@ -139,7 +159,6 @@ void Company::moveAgent(Agent* agent, Province* targetProvince, std::vector<std:
 
 bool Company::canAffordColonisation(Province &p){
     if (p.isColonised()) {
-        cout << "Province is already owned by " << (p.getOwner()->getName()) <<"!\n";
         return false;
     }
     if (!this->provinceEligibilityCheck(p)) {
@@ -149,15 +168,10 @@ bool Company::canAffordColonisation(Province &p){
     int manpowerCost = p.getStrength()/Config::MANPOWER_FACTOR;
 
     if (money<investment || workforce < manpowerCost){ //if we dont have the workforce or the money
-        cout << "We simply do not have the money or workforce to colonise this province.\n";
         return false;
     }
-
-    cout << "Successful colonisation!\n";
     money -= investment; //taking the invested money from our money
     workforce -=manpowerCost; //taking the manpower costfrom our workforce
-    cout << manpowerCost << " of our workforce has been lost in the colonisation effort.\n";
-    cout << investment << " of our gold has been invested in the colonisation effort.\n";
     return true;
 }
 
@@ -167,19 +181,15 @@ bool Company::provinceEligibilityCheck(Province &p){
         if (ships>0){
             if (p.isCoastal()){
                 return true;
-            } else {         
-                cout << "Despite our best efforts, this province isn't colonisable by sea.\n";
             }
         }
         auto searchProv = std::find(neighbourProvinces.begin(), neighbourProvinces.end(), &p);
         if (searchProv != neighbourProvinces.end()) {
             return true; // p is in neighbourProvinces
         } else {
-            cout << "This province is not adjacent to our territory.\n";
             return false;    
         }
     } else {
-        cout << "We have not yet discovered this place. \n";
         return false;           
     }
 }
@@ -227,15 +237,18 @@ void Company::updateIncome(int newIncome){
 void Company::endTurnUpdate(){ //ends the turn for the company, going through its provinces to update their income and population and then updating its workforce and money
     income =0;
     population =0;
+    foodGain=0;
     for(Province* province : ownedProvinces){
         province->updatePopulation();
         province->updateIncome();
         income += province->getIncome();
         population += province->getPopulation();
+        foodGain += province->getFoodProduction();
     }
     for(auto& agent : companyAgents){
         agent->endAgentTurn();
     }
     workforce += static_cast<int>(population * Config::WORKFORCE_GROWTH_FACTOR);
     money += income;
+    foodSurplus += foodGain;
 }

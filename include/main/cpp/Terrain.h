@@ -47,19 +47,21 @@ inline char terrainToSymbol(Terrain terrain){
     return symbol;
 }
 
+//Strength and value work on a 100 point scale for the ai to determine their usefulness alongside the empirical cohesian
+
 inline int terrainToStrength(Terrain terrain){
     int strength=0;
     switch(terrain){
-        case Terrain::Sea:          strength = 999; break;
-        case Terrain::Coast:        strength = 40; break;
-        case Terrain::Island:       strength = 60; break;
-        case Terrain::Grassland:    strength = 60; break;
-        case Terrain::Forest:       strength = 80; break;
-        case Terrain::Wetland:      strength = 100; break;
-        case Terrain::Desert:       strength = 120; break;
-        case Terrain::Tundra:       strength = 120; break;
-        case Terrain::Hills:        strength = 80; break;
-        case Terrain::Mountains:    strength = 200; break;
+        case Terrain::Sea:          strength = 999; break; //sea doesn't follow the rule because the ai shouldn't try to colonise it
+        case Terrain::Coast:        strength = 10; break;
+        case Terrain::Island:       strength = 10; break;
+        case Terrain::Grassland:    strength = 20; break;
+        case Terrain::Forest:       strength = 40; break;
+        case Terrain::Wetland:      strength = 40; break;
+        case Terrain::Desert:       strength = 60; break;
+        case Terrain::Tundra:       strength = 60; break;
+        case Terrain::Hills:        strength = 60; break;
+        case Terrain::Mountains:    strength = 100; break; //mountains are the most difficult to colonise and this is reflected here
     }
     return strength;
 }
@@ -68,15 +70,15 @@ inline int terrainToValue(Terrain terrain){
     int value=0;
     switch(terrain){
         case Terrain::Sea:          value = 0; break;
-        case Terrain::Coast:        value = 1; break;
-        case Terrain::Island:       value = 1; break;
-        case Terrain::Grassland:    value = 3; break;
-        case Terrain::Forest:       value = 3; break;
-        case Terrain::Wetland:      value = 3; break;
-        case Terrain::Desert:       value = 4; break;
-        case Terrain::Tundra:       value = 4; break;
-        case Terrain::Hills:        value = 2; break;
-        case Terrain::Mountains:    value = 4; break;
+        case Terrain::Coast:        value = 50; break; //coasts are good for ports but don't have the same broad usefulness
+        case Terrain::Island:       value = 10; break;
+        case Terrain::Grassland:    value = 100; break; //grassland has a relatively high value due to it being important for farms
+        case Terrain::Forest:       value = 80; break; //forests also have a relatively high value due to wood
+        case Terrain::Wetland:      value = 50; break; //wetlands are acceptable but grassland is better
+        case Terrain::Desert:       value = 60; break; //deserts are decent if thats the place you are but shouldn't be prioritised
+        case Terrain::Tundra:       value = 60; break; //tundra are similar to deserts
+        case Terrain::Hills:        value = 70; break; //hills are important for stone and protection but don't offer good fertility
+        case Terrain::Mountains:    value = 80; break; //mountains hold the most value but the ai should prioritise other things first
     }
     return value;
 }

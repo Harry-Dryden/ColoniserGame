@@ -28,15 +28,24 @@ class Province {
     Company* owner; //the Company which controls the province
     std::vector<Good*> potentialGoods;
     Good* tradeGood; //the Goods of the province
-    int strength; //dictates difficulty to take or colonise
+
     int population; //the population of the province
+    int popCap;
+
+    int strength; //dictates difficulty to take or colonise
     int economicVal; //potential economic value (redevlop to be based on trade good and population)
+
     int taxIncome;
     int productionIncome;
-    int income; //realised economic income, based on potential economic value, trade good and population
-
     int taxEfficiency;
     int productionEfficiency;
+
+    int foodProduction;
+    
+    int control; //TO DO: ADD CONTROL SYSTEM
+    int income; //realised economic income, based on potential economic value, trade good and population
+
+    bool isTown; //Towns have higher control and have higher pop but don't make food
 
     public:
     Province(std::string nm, int y, int x, int stren, int val, float elevation, Terrain terr); //province 
@@ -84,6 +93,10 @@ class Province {
     void addPopulation(int pop);
 
     void setTradeGood(Good* newGood);
+
+    int getFoodProduction();
+
+    Good* getTradeGood();
 
     void updateIncome();
 };

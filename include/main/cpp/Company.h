@@ -22,6 +22,8 @@ class Company {
     int workforce;
     int income;
     int ships;
+    int foodSurplus;
+    int foodGain;
 
     //company starting pos, used when spawning things in
     Province* startingProvince;
@@ -32,8 +34,6 @@ class Company {
     std::vector<std::unique_ptr<Agent>> companyAgents;
 
     bool canAffordColonisation(Province &p);
-
-    bool provinceEligibilityCheck(Province &p);
 
     void applyColonisation(Province &p);
 
@@ -52,7 +52,15 @@ class Company {
 
     int getMoney();
 
+    int getIncome();
+
     int getPop();
+
+    int getWorkforce();
+
+    int getFoodSurplus();
+
+    int getFoodGain();
 
     std::vector<Province*> getOwnedProvinces();
 
@@ -69,6 +77,8 @@ class Company {
     void addAgent(AgentTypes type, Province* location);
 
     std::vector<std::unique_ptr<Agent>>& getAgents();
+
+    bool provinceEligibilityCheck(Province &p);
 
     void attemptColonise(Province &p, std::vector<std::vector<std::unique_ptr<Province>>>& provinces);
 

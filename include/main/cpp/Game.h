@@ -38,6 +38,10 @@ class Game {
 
     bool debugMapReveal = false; //debug option for checking on AI
 
+    void drawTopBar();
+    void drawSelectionPanel();
+    bool drawButton(Rectangle bounds, const char* text, bool enabled = true);
+
     public:
     Game(std::string playerName);
 
@@ -55,7 +59,7 @@ class Game {
 
     void showOurProvinces();
 
-    int showMap();
+    void showMap();
 
     void drawAgents(float startX, float startY);
 

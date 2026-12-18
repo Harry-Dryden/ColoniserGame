@@ -4,7 +4,8 @@
 
 using namespace std;
 
-Game::Game(string playerName){ //Game constructor, taking in the player's company's name as a string
+Game::Game(string playerName)
+{ // Game constructor, taking in the player's company's name as a string
     char playerNameChar = playerName[0];
     turn=1;
     state = MENU;
@@ -79,12 +80,7 @@ bool Game::run(){
             }
     }
     else if (state==PROVINCE_MAP){
-        int mapChoice = 0;
-        mapChoice = showMap();
-        if (mapChoice == 1){
-            state = MENU;
-        }
-
+        showMap();
     }
     EndDrawing();
     return true;
@@ -186,7 +182,144 @@ void Game::showOurProvinces(){ //shows all of the player company's provinces
     }
 }
 
-int Game::showMap(){ //shows the game map using symbols for each terrain, and using a company's name where a company owns a province (should be a char instead of the whole string)
+void Game::drawTopBar()
+{
+    int screenW = GetScreenWidth();
+    DrawRectangle(0, 0, screenW, 70, RAYWHITE);
+    DrawLine(0, 70, screenW, 70, DARKGRAY);
+    //stats
+    std::string statsText = TextFormat(
+        "%s  |  Turn: %d  |  Gold: %d (+%d)  |  Workforce: %d  |  Pop: %d  |  Ships: %d  |  Food: %d (+%d)",
+        playerCompany->getName().c_str(),
+        turn,
+        playerCompany->getMoney(),
+        playerCompany->getIncome(),
+        playerCompany->getWorkforce(),
+        playerCompany->getPop(),
+        playerCompany->getShips(),
+        playerCompany->getFoodSurplus(),
+        playerCompany->getFoodGain()
+    );
+    DrawText(statsText.c_str(), 20, 25, 18, BLACK);
+    //end turn button
+    Rectangle endTurnBtn = { static_cast<float>(screenW - 260), 18.0f, 120.0f, 35.0f };
+    if (drawButton(endTurnBtn, "End Turn (Space)", true) || IsKeyPressed(KEY_SPACE)) {
+        turnUpdate();
+    }
+    //return to menu button
+    Rectangle menuBtn = { static_cast<float>(screenW - 130), 18.0f, 110.0f, 35.0f };
+    if (drawButton(menuBtn, "Menu (Enter)", true) || IsKeyPressed(KEY_ENTER)) {
+        state = MENU;
+    }
+}
+
+void Game::drawSelectionPanel()
+{
+    if (selectedProvince == nullptr && selectedAgent == nullptr) return;
+    int panelW = 280;
+    int panelX = GetScreenWidth() - panelW - 15;
+    int panelY = 85;
+    int panelH = 380;
+
+    // Panel background & border
+    DrawRectangle(panelX, panelY, panelW, panelH, Fade(RAYWHITE, 0.95f));
+    DrawRectangleLinesEx({ (float)panelX, (float)panelY, (float)panelW, (float)panelH }, 2.0f, DARKGRAY);
+
+    int textX = panelX + 15;
+    int cursorY = panelY + 15;
+    
+    //show selected agent
+    if (selectedAgent != nullptr) {
+        DrawText(selectedAgent->getTypeStr().c_str(), textX, cursorY, 20, DARKBLUE);
+        cursorY += 26;
+
+        std::string movesStr = TextFormat("Moves Left: %d", selectedAgent->movesRemaining());
+        DrawText(movesStr.c_str(), textX, cursorY, 16, BLACK);
+        cursorY += 22;
+
+        const char* statusStr = selectedAgent->isOnShip() ? "Status: Embarked (Ship)" : "Status: On Land";
+        DrawText(statusStr, textX, cursorY, 16, DARKGRAY);
+        cursorY += 30;
+
+        DrawLine(panelX + 10, cursorY, panelX + panelW - 10, cursorY, LIGHTGRAY);
+        cursorY += 15;
+    }
+    //show selected province
+    if (selectedProvince != nullptr) {
+        DrawText(selectedProvince->getName().c_str(), textX, cursorY, 20, BLACK);
+        cursorY += 26;
+
+        std::string terrainStr = "Terrain: " + terrainToString(selectedProvince->getTerrain());
+        if (selectedProvince->containsRiver()) terrainStr += " (River)";
+        DrawText(terrainStr.c_str(), textX, cursorY, 16, DARKGRAY);
+        cursorY += 22;
+
+        Company* owner = selectedProvince->getOwner();
+        if (owner != nullptr) {
+            // Owned Province Details
+            std::string ownerStr = "Owner: " + owner->getName();
+            DrawText(ownerStr.c_str(), textX, cursorY, 16, (owner == playerCompany) ? DARKGREEN : MAROON);
+            cursorY += 22;
+
+            DrawText(TextFormat("Population: %d", selectedProvince->getPopulation()), textX, cursorY, 16, BLACK);
+            cursorY += 22;
+
+            DrawText(TextFormat("Income: +%d / turn", selectedProvince->getIncome()), textX, cursorY, 16, DARKGREEN);
+            cursorY += 22;
+
+            Good* provTradeGood = selectedProvince->getTradeGood();
+            DrawText(TextFormat("Trade good: +%s", provTradeGood->getName().c_str()), textX, cursorY, 16, DARKGREEN);
+            cursorY += 22;
+            DrawText(TextFormat("Trade good value: +%d", provTradeGood->getValue()), textX, cursorY, 16, DARKGREEN);
+            cursorY += 22;
+            DrawText(TextFormat("Food produced: +%d", selectedProvince->getFoodProduction()), textX, cursorY, 16, DARKGREEN);
+        } else {
+            // Unowned Province Details + Colonise Button
+            DrawText("Owner: Unclaimed", textX, cursorY, 16, GRAY);
+            cursorY += 24;
+            if(selectedProvince->getTerrain()!=Terrain::Sea){
+
+                int goldCost = Config::BASE_INVESTMENT + selectedProvince->getStrength();
+                int workforceCost = selectedProvince->getStrength() / Config::MANPOWER_FACTOR;
+
+                DrawText(TextFormat("Value: %d  |  Strength: %d", selectedProvince->getValue(), selectedProvince->getStrength()), textX, cursorY, 16, BLACK);
+                cursorY += 22;
+                DrawText(TextFormat("Cost: %d Gold, %d Workforce", goldCost, workforceCost), textX, cursorY, 15, MAROON);
+                cursorY += 35;
+
+                // Check if player meets eligibility & resource requirements
+                bool canColonise = playerCompany->provinceEligibilityCheck(*selectedProvince)
+                                && playerCompany->getMoney() >= goldCost
+                                && playerCompany->getWorkforce() >= workforceCost;
+
+                Rectangle coloniseBtn = { static_cast<float>(textX), static_cast<float>(cursorY), static_cast<float>(panelW - 30), 38.0f };
+                if (drawButton(coloniseBtn, "Colonise Province", canColonise)) {
+                    playerCompany->attemptColonise(*selectedProvince, provinces);
+                }
+            }
+        }
+    }    
+}
+
+bool Game::drawButton(Rectangle bounds, const char *text, bool enabled)
+{
+    bool isHovered = enabled && CheckCollisionPointRec(GetMousePosition(), bounds);
+    bool clicked = isHovered && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+
+    Color bgColor = !enabled ? DARKGRAY : (isHovered ? LIGHTGRAY : GRAY);
+    DrawRectangleRec(bounds, bgColor);
+    DrawRectangleLinesEx(bounds, 1.5f, BLACK);
+    
+    int fontSize = 16;
+    int textWidth = MeasureText(text, fontSize);
+    int textX = static_cast<int>(bounds.x + (bounds.width - textWidth) * 0.5f);
+    int textY = static_cast<int>(bounds.y + (bounds.height - fontSize) * 0.5f);
+    DrawText(text, textX, textY, fontSize, enabled ? BLACK : GRAY);
+
+    return clicked;
+}
+
+void Game::showMap(){ //shows the game map using symbols for each terrain, and using a company's name where a company owns a province (should be a char instead of the whole string)
     float startX = 0.0f;   // Left margin of the map
     float startY = 80.0f;   // Top margin of the map
     float tileSize = Config::TILE_SIZE;
@@ -288,17 +421,8 @@ int Game::showMap(){ //shows the game map using symbols for each terrain, and us
     }
     EndMode2D();
 
-    DrawRectangle(0, 0, GetScreenWidth(), 70, RAYWHITE);
-    DrawText("Here is the map my Lord! Press Enter to return to the menu!", 40, 40, 20, BLACK);
-
-    if (IsKeyPressed(KEY_SPACE)){
-        turnUpdate();
-    }    
-
-    if (IsKeyPressed(KEY_ENTER)){
-        return 1;
-    }
-    return 0;
+    drawTopBar();
+    drawSelectionPanel();
 }
 
 void Game::drawAgents(float startX, float startY)
@@ -343,6 +467,13 @@ void Game::handleMapSelection(float startX, float startY)
         return;        
     }
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && GetMouseY() > 70) {
+        // Ignore map clicks if the cursor is over the open Selection Panel!
+        if (selectedProvince != nullptr || selectedAgent != nullptr) {
+            Rectangle panelRect = { static_cast<float>(GetScreenWidth() - 295), 85.0f, 280.0f, 380.0f };
+            if (CheckCollisionPointRec(GetMousePosition(), panelRect)) {
+                return;
+            }
+        }
         Vector2 worldMouse = GetScreenToWorld2D(GetMousePosition(), mapCamera);
 
         int gridX = static_cast<int>((worldMouse.x - startX) / tileSize);

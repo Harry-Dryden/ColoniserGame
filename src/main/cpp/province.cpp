@@ -8,26 +8,26 @@ using namespace std;
 
 Province::Province(string nm, int y, int x, int stren, int val, float elevation, Terrain terr)
     : name(nm), yPos(y), xPos(x), colonised(false), coastal(false), river(false), strength(stren), economicVal(val), height(elevation), terrain(terr),
-    owner(nullptr), tradeGood(&Goods::goods.at(0)), population(0), income(0), taxEfficiency(1), productionEfficiency(1){}
+    owner(nullptr), isTown(false), tradeGood(&Goods::goods.at(0)), population(0), income(0), taxEfficiency(1), productionEfficiency(1){}
 
 void Province::coloniseProvince(Company* coloniser, bool firstProv){
     population = 10;
     if(firstProv){population+=Config::STARTING_POPULATION;} //if this is the first province, add the starting population of a company
-        if(tradeGood == &Goods::goods.at(0)){
-            auto potentialGoods = TerrainGoods::getPotentialGoods(terrain);
-            if (!potentialGoods.empty()) {
-                int randomIndex = rand() % potentialGoods.size();
-                int goodId = potentialGoods[randomIndex];
-                tradeGood = &Goods::goods.at(goodId);
-            } else {
-                std::cerr << "No potential goods for terrain in province "
-                        << name << std::endl;
-                tradeGood = &Goods::goods.at(0); // fallback "None"
-            }
+    if(tradeGood == &Goods::goods.at(0)){
+        auto potentialGoods = TerrainGoods::getPotentialGoods(terrain);
+        if (!potentialGoods.empty()) {
+            int randomIndex = rand() % potentialGoods.size();
+            int goodId = potentialGoods[randomIndex];
+            tradeGood = &Goods::goods.at(goodId);
+        } else {
+            std::cerr << "No potential goods for terrain in province "
+            << name << std::endl;
+            tradeGood = &Goods::goods.at(0); // fallback "None"
         }
-        owner = coloniser;
-        colonised = true;
-        this->updateIncome();
+    }
+    owner = coloniser;
+    colonised = true;
+    this->updateIncome();
 }
 
 void Province::displayInfo(){ //displays basic information about the province, which changes when it is colonised
@@ -137,9 +137,51 @@ void Province::setTradeGood(Good* newGood){
     tradeGood = newGood;
 }
 
+int Province::getFoodProduction()
+{
+    int foodConsumed = (population*Config::FOOD_CONSUMED_PER_POP);
+    foodProduction= -foodConsumed;
+    if(isTown){
+        return foodProduction;
+    } else {
+        float rawProduction;
+        float terrainFactor = 1.0f;
+        float goodProducesFood = tradeGood->getFood();
+        if(terrain == Terrain::Grassland){
+            terrainFactor = 2.0f;
+        }
+        if (river) {
+            terrainFactor += 2.0f; //river is powerful for food - perhaps change to fertility scale?
+        }
+        if (goodProducesFood == 0.0f && terrain != Terrain::Mountains) {
+            rawProduction = 1.0f * terrainFactor;
+        } else {
+            rawProduction = goodProducesFood*terrainFactor;
+        }
+        float productionPerPopulation = rawProduction * (static_cast<float>(population) / 10.0f);
+        foodProduction += static_cast<int>(productionPerPopulation);
+    }
+    return foodProduction;
+}
+
+Good *Province::getTradeGood()
+{
+    return tradeGood;
+}
+
 void Province::updateIncome(){ //updates the economic value of the province
-    taxIncome=(population/Config::TAX_FACTOR)*taxEfficiency;
-    int goodVal = tradeGood->getValue();
-    productionIncome=(economicVal+goodVal)*(population/Config::PRODUCTION_FACTOR)*productionEfficiency;
-    income = taxIncome+productionIncome;
+    float pop = static_cast<float>(population);
+
+    float rawTax = (pop / Config::TAX_FACTOR) * taxEfficiency;
+
+    float baseProduction = (economicVal / 10.0f) + static_cast<float>(tradeGood->getValue());
+    if (river) {
+        baseProduction += 2.0f;
+    }
+
+    float rawProduction = baseProduction * (pop / Config::PRODUCTION_FACTOR) * productionEfficiency;
+
+    taxIncome = static_cast<int>(rawTax);
+    productionIncome = static_cast<int>(rawProduction);
+    income = (taxIncome + productionIncome)- Config::PROVINCE_UPKEEP; //new colonies will make a slight loss
 }

@@ -8,11 +8,13 @@ class Good{
     std::string name;
     int value;
     int rarity;
+    float food;
 
     public:
-    Good(std::string n, int v, int r);
+    Good(std::string n, int v, int r, float f);
     std::string getName();
     int getValue();
+    float getFood();
 };
 
 #endif

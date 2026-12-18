@@ -41,6 +41,8 @@ class Agent{
     void movedTiles(int tilesMoved);
     bool canAgentMove(int tiles);
 
+    bool isOnShip();
+
     std::vector<Province*> moveAgent(Province* targetProv, const std::vector<std::vector<std::unique_ptr<Province>>>& provinces);
     Province* getAgentLocation();
 };

@@ -70,6 +70,11 @@ bool Agent::canAgentMove(int tiles)
     }
 }
 
+bool Agent::isOnShip()
+{
+    return (location->getTerrain()==Terrain::Sea);
+}
+
 std::vector<Province*> Agent::moveAgent(Province* targetProv, const std::vector<std::vector<std::unique_ptr<Province>>>& provinces)
 {
     std::vector<Province*> visitedProvinces;
@@ -78,13 +83,23 @@ std::vector<Province*> Agent::moveAgent(Province* targetProv, const std::vector<
     int currentY = location->getYPos();
     int currentX = location->getXPos();
     while (moveTiles > 0 && (currentX != targetX || currentY != targetY)) {
-        if (currentX != targetX) {
-            currentX += (currentX < targetX) ? 1 : -1;
-        } else if (currentY != targetY) {
-            currentY += (currentY < targetY) ? 1 : -1;
+        int diffX = targetX-currentX;
+        int diffY = targetY-currentY;
+        if(std::abs(diffX) >= std::abs(diffY)){
+            if (currentX != targetX) {
+                currentX += (currentX < targetX) ? 1 : -1;
+            } else if (currentY != targetY) {
+                currentY += (currentY < targetY) ? 1 : -1;
+            }
+        } else {
+            if (currentY != targetY) {
+                currentY += (currentY < targetY) ? 1 : -1;
+            } else if (currentX != targetX) {
+                currentX += (currentX < targetX) ? 1 : -1;      
+            }      
         }
         moveTiles -= 1;
-        
+
         Province* steppedProv = provinces[currentY][currentX].get();
         location = steppedProv;
         visitedProvinces.push_back(steppedProv);
